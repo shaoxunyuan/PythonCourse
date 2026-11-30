@@ -133,7 +133,7 @@ body.practice-index .practice-list {
   list-style: none;
   display: grid;
   gap: 0;
-  max-width: 108em;
+  max-width: 96em;
   border-top: 1px solid var(--border);
 }
 
@@ -267,7 +267,7 @@ body.practice-index .practice-list .pl-desc {
   word-break: keep-all;
   line-break: strict;
   overflow-wrap: break-word;
-  max-width: 108em;
+  max-width: 96em;
 }
 
 .practice-breadcrumb {
@@ -282,7 +282,7 @@ body.practice-index .practice-list .pl-desc {
 
 .practice-lead {
   color: var(--ink-light);
-  max-width: 108em;
+  max-width: 96em;
   margin-bottom: 22px;
   line-height: 1.75;
   font-size: 15px;
@@ -297,7 +297,7 @@ body.practice-index .practice-list .pl-desc {
   display: grid;
   gap: 0;
   margin: 0 0 28px;
-  max-width: 108em;
+  max-width: 96em;
   font-size: 13px;
   color: var(--ink-light);
   line-height: 1.65;
