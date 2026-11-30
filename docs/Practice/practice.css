@@ -99,7 +99,7 @@ body.practice-index .book-nav a.is-active {
 
 body:has(.practice-page) .book-main,
 body.practice-index .book-main {
-  padding: 32px 36px 56px;
+  padding: 32px 28px 56px 36px;
   background: transparent;
 }
 
@@ -133,7 +133,7 @@ body.practice-index .practice-list {
   list-style: none;
   display: grid;
   gap: 0;
-  max-width: 44em;
+  max-width: 72em;
   border-top: 1px solid var(--border);
 }
 
@@ -267,7 +267,7 @@ body.practice-index .practice-list .pl-desc {
   word-break: keep-all;
   line-break: strict;
   overflow-wrap: break-word;
-  max-width: 52em;
+  max-width: 76em;
 }
 
 .practice-breadcrumb {
@@ -282,7 +282,7 @@ body.practice-index .practice-list .pl-desc {
 
 .practice-lead {
   color: var(--ink-light);
-  max-width: 52em;
+  max-width: 76em;
   margin-bottom: 22px;
   line-height: 1.75;
   font-size: 15px;
@@ -297,7 +297,7 @@ body.practice-index .practice-list .pl-desc {
   display: grid;
   gap: 0;
   margin: 0 0 28px;
-  max-width: 52em;
+  max-width: 76em;
   font-size: 13px;
   color: var(--ink-light);
   line-height: 1.65;
