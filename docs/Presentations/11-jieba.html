@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python 中文分词与文本词频统计 · Python 高级应用</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/monokai.css">
+  <style>
+    :root {
+      --ink: #12141a;
+      --ink-soft: #3d4450;
+      --muted: #7a8290;
+      --line: #d8dde6;
+      --code-bg: #e7edf4;
+      --surface: #ffffff;
+      --paper: #f4f5f7;
+      --accent: #0d9488;
+      --accent-deep: #0f766e;
+      --blue-bg: #e8f0fe;
+      --blue-ink: #1e3a5f;
+      --green-bg: #e6f6ed;
+      --green-ink: #14532d;
+      --orange-bg: #fff1e6;
+      --orange-ink: #9a3412;
+      --gray-bg: #eef0f3;
+      --font: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+    }
+
+    .reveal {
+      font-family: var(--font);
+      font-size: 30px;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section {
+      padding: 34px 52px 60px;
+      box-sizing: border-box;
+      background:
+        linear-gradient(180deg, #fbfbfc 0%, var(--surface) 42%, #f7f8fa 100%);
+    }
+    .reveal .slides section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 120px, transparent 320px);
+    }
+
+    .reveal h1, .reveal h2 {
+      color: var(--ink);
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.55em;
+      font-size: 1.22em;
+      line-height: 1.25;
+      position: relative;
+      padding-bottom: 0.32em;
+    }
+    .reveal h1::after, .reveal h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .reveal h1 { font-size: 1.55em; letter-spacing: -0.03em; }
+    .reveal p, .reveal li { color: var(--ink); line-height: 1.55; font-weight: 450; }
+    .reveal ul {
+      margin: 0.3em 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .reveal ul > li {
+      margin: 0.36em 0;
+      padding-left: 1.05em;
+      position: relative;
+    }
+    .reveal ul > li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 0.42em;
+      height: 2px;
+      background: var(--accent);
+    }
+    .reveal a { color: var(--accent-deep); }
+    .reveal .subtitle {
+      color: var(--ink-soft);
+      font-size: 0.82em;
+      font-weight: 500;
+      margin: -0.15em 0 0.15em;
+      letter-spacing: -0.01em;
+    }
+    .reveal .small {
+      font-size: 0.68em;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .reveal pre {
+      width: 100%;
+      box-shadow: none !important;
+      border: none !important;
+      border-left: 3px solid var(--accent) !important;
+      background: var(--code-bg) !important;
+      padding: 0.65em 0.9em !important;
+      margin: 0.4em 0 0.65em;
+      border-radius: 0;
+    }
+    .reveal pre code {
+      background: transparent !important;
+      color: var(--ink) !important;
+      font-family: var(--mono);
+      font-size: 0.66em;
+      font-weight: 450;
+      line-height: 1.46;
+      max-height: none;
+      padding: 0 !important;
+      tab-size: 4;
+    }
+    .reveal section.dense pre code { font-size: 0.58em; line-height: 1.4; }
+    .reveal section.compact h2 { margin-bottom: 0.32em; }
+    .reveal section.compact pre { margin: 0.3em 0 0.5em; }
+    .reveal section.compact pre code { font-size: 0.55em; line-height: 1.4; }
+    .reveal section.compact .term-table { margin-top: 0.45em; font-size: 0.72em; gap: 0.25em 0.9em; }
+    .reveal section.compact .band { margin: 0.35em 0; }
+    .reveal code {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      color: var(--ink);
+      padding: 0.06em 0.28em;
+      border-radius: 2px;
+      font-size: 0.92em;
+      font-weight: 500;
+    }
+    .reveal pre code .hljs-comment,
+    .reveal pre code .hljs-quote { color: #64748b !important; font-style: italic; }
+    .reveal pre code .hljs-keyword,
+    .reveal pre code .hljs-selector-tag,
+    .reveal pre code .hljs-built_in { color: #0b6e99 !important; font-weight: 600; }
+    .reveal pre code .hljs-string { color: var(--accent-deep) !important; }
+    .reveal pre code .hljs-number { color: #b45309 !important; }
+    .reveal pre code .hljs-title,
+    .reveal pre code .hljs-title.class_,
+    .reveal pre code .hljs-title.function_ { color: #1d4ed8 !important; }
+
+    .band {
+      padding: 0.45em 0.8em;
+      margin: 0.45em 0;
+      font-size: 0.76em;
+      line-height: 1.45;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+    }
+    .band-blue { background: var(--blue-bg); color: var(--blue-ink); border-left-color: #3b82f6; }
+    .band-green { background: var(--green-bg); color: var(--green-ink); border-left-color: #22c55e; }
+    .band-orange { background: var(--orange-bg); color: var(--orange-ink); border-left-color: #f97316; }
+    .band-gray { background: var(--gray-bg); color: var(--ink); border-left-color: var(--line); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1em;
+      margin-top: 0.35em;
+    }
+    .two-col .col-head {
+      padding: 0.35em 0.7em;
+      font-weight: 650;
+      font-size: 0.74em;
+      margin-bottom: 0.3em;
+      letter-spacing: -0.01em;
+      border-left: 3px solid transparent;
+    }
+    .two-col .col-head.blue { background: var(--blue-bg); color: var(--blue-ink); border-left-color: #3b82f6; }
+    .two-col .col-head.green { background: var(--green-bg); color: var(--green-ink); border-left-color: #22c55e; }
+    .two-col .col-head.orange { background: var(--orange-bg); color: var(--orange-ink); border-left-color: #f97316; }
+    .two-col ul { margin-top: 0; font-size: 0.78em; }
+    .two-col pre { margin-bottom: 0.4em; }
+
+    .term-table {
+      display: grid;
+      grid-template-columns: 6.6em 1fr;
+      gap: 0.35em 0.9em;
+      margin-top: 0.6em;
+      font-size: 0.76em;
+      align-items: stretch;
+    }
+    .term-table .k {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 0.26em 0.5em;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    }
+    .term-table > div:nth-child(even) {
+      display: flex;
+      align-items: center;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      padding: 0.18em 0;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.7em;
+      margin-top: 0.4em;
+      font-size: 0.72em;
+    }
+    .three-col .box {
+      background: var(--gray-bg);
+      padding: 0.5em 0.6em;
+    }
+    .three-col .box strong {
+      display: block;
+      margin-bottom: 0.25em;
+      font-size: 1.05em;
+      color: var(--ink);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45em;
+      margin-top: 0.55em;
+      font-size: 0.68em;
+    }
+    .flow .box {
+      background: var(--gray-bg);
+      border-left: 3px solid var(--accent);
+      padding: 0.55em 0.6em;
+      line-height: 1.4;
+    }
+    .flow .box strong { display: block; margin-bottom: 0.2em; }
+
+    .goals li {
+      font-size: 0.92em;
+      margin: 0.42em 0 !important;
+    }
+
+    .slide-footer {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-family: var(--mono);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      pointer-events: none;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+    }
+    .slide-footer span:last-child {
+      color: var(--accent-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reveal .controls { color: var(--accent); }
+    .reveal .progress {
+      color: var(--accent);
+      height: 2px;
+      background: rgba(13, 148, 136, 0.12);
+    }
+    .reveal .slide-number { display: none; }
+
+    .back-link {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 30;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      text-decoration: none !important;
+      color: var(--accent-deep) !important;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .back-link:hover {
+      background: #fff;
+      border-color: var(--accent);
+    }
+    .lab-link {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 30;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      text-decoration: none !important;
+      color: var(--accent-deep) !important;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .lab-link:hover {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .flow { grid-template-columns: 1fr 1fr; }
+      .three-col { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .slides section { transition: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="back-link" href="index.html">← 演示列表</a>
+  <a class="lab-link" href="../Practice/sop11-jieba.html">配套实验 11</a>
+  <div class="reveal">
+    <div class="slides">
+      <section data-page="01">
+        <h1>Python 中文分词与文本词频统计</h1>
+        <p class="subtitle">从《三国演义》中提取高频词语</p>
+        <ul>
+          <li>关键词：分词、词频、文本清洗</li>
+          <li>数据：《三国演义》全文 TXT</li>
+          <li>工具：jieba + 字典计数 + 排序</li>
+        </ul>
+        <div class="band band-blue" style="margin-top: 0.8em;">把整本书的文字，变成可以比较的词语频次。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>01</span></div>
+      </section>
+      <section data-page="02">
+        <h2>本节学习目标</h2>
+        <ul class="goals">
+          <li>掌握 jieba 的精确、全切分、搜索引擎三种模式</li>
+          <li>用 UTF-8 读取 TXT，并对全文做精确模式分词</li>
+          <li>用字典完成词频统计与排序输出</li>
+          <li>理解停用词过滤与人物名称归并的作用与局限</li>
+        </ul>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>02</span></div>
+      </section>
+      <section data-page="03">
+        <h2>从一段文字到统计结果</h2>
+        <div class="flow">
+          <div class="box"><strong>1. 文本</strong>非结构化的连续汉字</div>
+          <div class="box"><strong>2. 词语序列</strong>分词得到列表</div>
+          <div class="box"><strong>3. 计数字典</strong>词 → 出现次数</div>
+          <div class="box"><strong>4. 排序结果</strong>按频次取 TopN</div>
+        </div>
+        <div class="band band-gray" style="margin-top: 0.7em;">小说、网页、评论都是非结构化文本：先分词，才能计数。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>03</span></div>
+      </section>
+      <section data-page="04">
+        <h2>英文与中文的分词差异</h2>
+        <div class="two-col">
+          <div>
+            <div class="col-head blue">英文：空格可切</div>
+            <pre><code class="language-python">s = "Zhuge Liang discussed"
+print(s.split())
+# ['Zhuge', 'Liang', 'discussed']</code></pre>
+          </div>
+          <div>
+            <div class="col-head orange">中文：几乎无空格</div>
+            <pre><code class="language-python">s = "诸葛亮与刘备商议"
+print(s.split())
+# ['诸葛亮与刘备商议']</code></pre>
+          </div>
+        </div>
+        <div class="band band-orange">中文词与词之间通常没有空格，不能只靠 <code>split</code>。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>04</span></div>
+      </section>
+      <section data-page="05">
+        <h2>jieba 是什么</h2>
+        <ul>
+          <li>Python 常用的第三方中文分词库</li>
+          <li>输入：字符串；输出：词语序列</li>
+          <li>内部结合词典匹配与统计模型</li>
+        </ul>
+        <div class="band band-blue">本节关注“怎么用”，不展开复杂算法推导。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>05</span></div>
+      </section>
+      <section data-page="06">
+        <h2>安装与导入</h2>
+        <pre><code class="language-bash">python -m pip install jieba -i https://pypi.tuna.tsinghua.edu.cn/simple</code></pre>
+        <pre><code class="language-python">import jieba
+print(jieba.__version__)</code></pre>
+        <ul>
+          <li><code>-i</code> 指定镜像，仅对本次安装命令生效</li>
+          <li>安装命令在<strong>终端</strong>运行，不是写在 Python 脚本里</li>
+        </ul>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>06</span></div>
+      </section>
+      <section data-page="07">
+        <h2>精确模式</h2>
+        <p class="small">教学构造句（非古籍原文）：诸葛亮与刘备商议，关羽和张飞随后赶来。</p>
+        <pre><code class="language-python">import jieba
+text = "诸葛亮与刘备商议，关羽和张飞随后赶来。"
+print(jieba.lcut(text))</code></pre>
+        <pre><code class="language-text">['诸葛亮', '与', '刘备', '商议', '，', '关羽', '和', '张飞', '随后', '赶来', '。']</code></pre>
+        <div class="band band-green">默认精确模式：尽量切成最合理的词，适合词频分析。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>07</span></div>
+      </section>
+      <section data-page="08">
+        <h2>全模式</h2>
+        <pre><code class="language-python">print(jieba.lcut(text, cut_all=True))</code></pre>
+        <pre><code class="language-text">['诸葛', '诸葛亮', '与', '刘备', '商议', '，', '关羽', '和', '张飞', '随后', '赶来', '。']</code></pre>
+        <div class="band band-orange">全模式会给出重叠切分（如“诸葛”“诸葛亮”同时出现），不宜与精确模式词频直接混比。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>08</span></div>
+      </section>
+      <section data-page="09">
+        <h2>搜索引擎模式</h2>
+        <pre><code class="language-python">print(jieba.lcut_for_search(text))</code></pre>
+        <pre><code class="language-text">['诸葛', '诸葛亮', '与', '刘备', '商议', '，', '关羽', '和', '张飞', '随后', '赶来', '。']</code></pre>
+        <div class="band band-blue">在精确结果基础上对长词再切细，便于检索召回；本实验词频统计仍用精确模式。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>09</span></div>
+      </section>
+      <section data-page="10" class="compact">
+        <h2>三种模式的区别</h2>
+        <div class="three-col">
+          <div class="box"><strong>精确</strong>词频、文本分析首选</div>
+          <div class="box"><strong>全模式</strong>尽可能多出词，含重叠</div>
+          <div class="box"><strong>搜索引擎</strong>长词再细分，服务检索</div>
+        </div>
+        <pre><code class="language-python">text = "诸葛亮与刘备商议，关羽和张飞随后赶来。"
+print("精确:", jieba.lcut(text))
+print("全模式:", jieba.lcut(text, cut_all=True))
+print("搜索:", jieba.lcut_for_search(text))</code></pre>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>10</span></div>
+      </section>
+      <section data-page="11">
+        <h2>cut 与 lcut</h2>
+        <div class="two-col">
+          <div>
+            <div class="col-head blue">cut → 生成器</div>
+            <pre><code class="language-python">g = jieba.cut(text)
+print(type(g))
+print(list(g))  # 转列表
+print(list(g))  # 再取为空</code></pre>
+          </div>
+          <div>
+            <div class="col-head green">lcut → 列表</div>
+            <pre><code class="language-python">words = jieba.lcut(text)
+print(words[0])
+print(len(words))</code></pre>
+          </div>
+        </div>
+        <div class="band band-gray">生成器省内存但只能遍历一次；词频统计更常用 <code>lcut</code>。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>11</span></div>
+      </section>
+      <section data-page="12" class="compact">
+        <h2>自定义词语</h2>
+        <p class="small">用独立 <code>jieba.Tokenizer()</code>，避免影响后续全文基准统计。</p>
+        <pre><code class="language-python">import jieba
+tok = jieba.Tokenizer()
+s = "诸葛亮与刘备商议"
+print(tok.lcut(s))
+tok.add_word("诸葛亮与刘备")
+print(tok.lcut(s))</code></pre>
+        <pre><code class="language-text">['诸葛亮', '与', '刘备', '商议']
+['诸葛亮与刘备', '商议']</code></pre>
+        <div class="band band-blue">也可用 <code>del_word</code>、<code>load_userdict</code>；修改只作用于对应分词器。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>12</span></div>
+      </section>
+      <section data-page="13">
+        <h2>读取《三国演义》</h2>
+        <pre><code class="language-python">path = "三国演义.txt"
+with open(path, "r", encoding="utf-8") as f:
+    text = f.read()
+print(len(text))
+print(text[:200])  # 预览，不 print 全文</code></pre>
+        <div class="band band-green">实测（jieba 0.42.1）：字符数约 604703（文本模式读入后）。</div>
+        <div class="band band-gray">用 <code>with open</code> + UTF-8；全文很长，只切片预览。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>13</span></div>
+      </section>
+      <section data-page="14">
+        <h2>词语列表</h2>
+        <pre><code class="language-python">words = jieba.lcut(text)
+print(len(words))
+print(words[:100])</code></pre>
+        <div class="band band-blue">实测分词总数约 404786。</div>
+        <div class="band band-orange">前 100 个词语中会出现空白、标点、单字——后续需要过滤。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>14</span></div>
+      </section>
+      <section data-page="15">
+        <h2>用字典实现计数</h2>
+        <pre><code class="language-python">words_small = ["刘备", "关羽", "刘备", "张飞", "关羽", "刘备"]
+counts = {}
+for word in words_small:
+    counts[word] = counts.get(word, 0) + 1
+print(counts)
+# {'刘备': 3, '关羽': 2, '张飞': 1}</code></pre>
+        <div class="band band-blue"><code>get(word, 0)</code>：已有则取旧值，没有则用 0，再加 1。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>15</span></div>
+      </section>
+      <section data-page="16" class="compact">
+        <h2>基础文本过滤</h2>
+        <pre><code class="language-python">for word in words:
+    word = word.strip()
+    if len(word) <= 1 or not word.isalpha():
+        continue
+    counts[word] = counts.get(word, 0) + 1</code></pre>
+        <ul>
+          <li><code>strip()</code> 去掉首尾空白</li>
+          <li>去掉单字：人物分析时减少“曰”“笑”等噪声</li>
+          <li><code>isalpha()</code> 过滤标点；也会保留英文等字母词</li>
+        </ul>
+        <div class="band band-orange">过滤规则服务于本实验目标，可能误删有用信息。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>16</span></div>
+      </section>
+      <section data-page="17">
+        <h2>高频词排序</h2>
+        <pre><code class="language-python">items = list(counts.items())  # [(词, 次数), ...]
+items.sort(key=lambda x: x[1], reverse=True)
+for word, count in items[:20]:
+    print(word, count)</code></pre>
+        <div class="term-table">
+          <div class="k">items</div><div>字典项组成的元组列表</div>
+          <div class="k">key=...</div><div>按元组第 2 个元素（次数）排序</div>
+          <div class="k">reverse</div><div>True 表示从大到小</div>
+          <div class="k">[:20]</div><div>取前 20 个高频词</div>
+        </div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>17</span></div>
+      </section>
+      <section data-page="18" class="dense compact">
+        <h2>为什么需要停用词</h2>
+        <p class="small">过滤前 Top20（精确模式 + 基础过滤，jieba 0.42.1）：</p>
+        <pre><code class="language-text">曹操 929\n孔明 825\n将军 759\n却说 647\n玄德 570\n关公 509\n丞相 482\n二人 462\n不可 430\n荆州 420\n孔明曰 382\n不能 380\n玄德曰 377\n如此 370\n张飞 348\n商议 340\n如何 332\n主公 326\n军士 306\n吕布 299</code></pre>
+        <div class="band band-orange">“将军”“却说”“荆州”等高频，但不等于目标人物名；停用词要按分析目标定义。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>18</span></div>
+      </section>
+      <section data-page="19">
+        <h2>用集合去除停用词</h2>
+        <pre><code class="language-python">excludes = {"将军", "却说", "荆州", "二人", "不可", ...}
+if word in excludes:
+    continue</code></pre>
+        <div class="band band-green">过滤后不同词语约减少 44 个；人物名更靠前，但仍可能留下“东吴”“汉中”等地名或称谓。</div>
+        <div class="band band-blue">集合用 <code>in</code> 判断很快；停用词表应对照实际分词结果调整。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>19</span></div>
+      </section>
+      <section data-page="20">
+        <h2>人物名称归并</h2>
+        <pre><code class="language-python">mapping = {"孔明": "诸葛亮", "关公": "关羽", "云长": "关羽"}
+canon = mapping.get(word, word)</code></pre>
+        <ul>
+          <li>明确别名可合并：孔明→诸葛亮，关公/云长→关羽</li>
+          <li>不把可能指多人的称谓（如“主公”“丞相”）直接并入某人</li>
+          <li>归并是可选增强，与分词步骤分开</li>
+        </ul>
+        <div class="band band-gray">词频高 ≠ 人物更重要，只说明称呼出现得多。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>20</span></div>
+      </section>
+      <section data-page="21" class="dense compact">
+        <h2>完整文本分析流程</h2>
+        <pre><code class="language-python">import jieba
+with open("三国演义.txt", "r", encoding="utf-8") as f:
+    text = f.read()
+words = jieba.lcut(text)
+counts = {}
+for word in words:
+    word = word.strip()
+    if len(word) <= 1 or not word.isalpha():
+        continue
+    counts[word] = counts.get(word, 0) + 1
+# 停用词过滤 → 再统计 → 排序输出
+# 名称归并：可选增强</code></pre>
+        <div class="band band-blue">核心：读取 → 分词 → 基础过滤 → 计数 →（停用词）→ 排序。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>21</span></div>
+      </section>
+      <section data-page="22">
+        <h2>知识回顾</h2>
+        <ul>
+          <li>第三方库 jieba：三种模式，词频用精确模式</li>
+          <li>文本处理：UTF-8 读取、清洗、过滤</li>
+          <li>字典计数、<code>get</code>、集合停用词、列表排序</li>
+          <li>词频统计 ≠ 人物重要性评价</li>
+        </ul>
+        <div class="band band-green">下一阶段：到实验页动手跑通全文词频与停用词对比。</div>
+      <div class="slide-footer"><span>Python高级应用 · 中文分词与词频统计</span><span>22</span></div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      center: false,
+      transition: 'fade',
+      transitionSpeed: 'fast',
+      backgroundTransition: 'fade',
+      width: 960,
+      height: 540,
+      margin: 0.04,
+      minScale: 0.35,
+      maxScale: 1.6,
+      slideNumber: false,
+      plugins: [RevealHighlight]
+    });
+  </script>
+</body>
+</html>

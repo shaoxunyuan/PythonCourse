@@ -29,9 +29,10 @@
 | 8 | NumPy数组与数值计算 | `sop08-numpy.html` | 保留 |
 | 9 | pandas数据处理与分析 | `sop09-pandas.html` | **保留 URL**；标题改为“处理与分析”（仍为一次实验） |
 | 10 | Matplotlib数据可视化 | `sop10-matplotlib.html` | 保留 |
-| 11 | Python网络请求与网页解析 | `sop11-web.html` | **新建** |
-| 12 | Python API与大模型调用 | `sop12-api.html` | **新建**（承接原“API/大模型”主题） |
-| 13 | Python综合项目与Streamlit Web应用 | `sop13-platform.html` | **新建**（承接原实验 12） |
+| 11 | Python 中文分词与文本词频统计 | `sop11-jieba.html` | **新建** |
+| 12 | Python网络请求与网页解析 | `sop12-web.html` | 原实验11后移 |
+| 13 | Python API与大模型调用 | `sop13-api.html` | 原实验12后移 |
+| 14 | Python综合项目与Streamlit Web应用 | `sop14-platform.html` | 原实验13后移 |
 
 ## 3. 主要变动文件
 
@@ -39,7 +40,7 @@
 
 - 更新：`index.html`（目录扩至 13 次）
 - 更新：`sop07-files.html` … `sop10-matplotlib.html`（标题/导语/页脚导航）
-- 新增：`sop11-web.html`、`sop12-api.html`、`sop13-platform.html`
+- 新增：`sop11-jieba.html`、`sop12-web.html`、`sop13-api.html`、`sop14-platform.html`
 - 页脚导航：`sop00`–`sop13` 均补充「上一节 / 下一节」
 - 本说明：`docs/Practice/README.md`
 - 已删除旧链接重定向页（`sop06-dynamic` / `sop08-pandas-clean` / `sop09-analysis` / `sop10-api` / `sop11-api` / `sop11-platform` / `sop12-platform`）
@@ -47,8 +48,8 @@
 ### Presentations（目录对齐）
 
 - 更新：`docs/Presentations/index.html`（13 项）
-- 新增：`11-web.html`（占位，指向 Practice 实验 11）
-- 复制对齐：`12-api.html`（自原 `11-api.html`）、`13-platform.html`（自原 `12-platform.html`）
+- 新增：`11-jieba.html`；`12-web.html`（占位，指向 Practice 实验 12）
+- 复制对齐：`13-api.html`、`14-platform.html`（编号后移后的正式页）
 - 原 `11-api.html` / `12-platform.html` 文件仍保留，避免旧书签失效
 
 ### 其他
@@ -62,9 +63,9 @@
 2. **实验8**：`ndarray`、索引切片、向量化、布尔索引、按轴统计  
 3. **实验9**：读表、清洗、缺失/重复、筛选、`groupby`（不拆两次）  
 4. **实验10**：折线 / 柱状 / 散点 / 直方 + 标注保存  
-5. **实验11**：获取 → BS4 解析 → 字段提取 → 筛选 → 分页 → 详情页 → CSV；站点固定为 books.toscrape.com  
-6. **实验12**：GET/POST、JSON、超时与状态码、环境变量 API Key、大模型消息结构与**模拟调用**  
-7. **实验13**：Streamlit 上传/默认数据、预览、筛选、统计、两图、下载、`requirements.txt` + README
+5. **实验12**：获取 → BS4 解析 → 字段提取 → 筛选 → 分页 → 详情页 → CSV；站点固定为 books.toscrape.com  
+6. **实验13**：GET/POST、JSON、超时与状态码、环境变量 API Key、大模型消息结构与**模拟调用**  
+7. **实验14**：Streamlit 上传/默认数据、预览、筛选、统计、两图、下载、`requirements.txt` + README
 
 ## 5. 构建与验证结果
 
@@ -74,7 +75,7 @@
 |--------|------|
 | 实验 1–13 主文件存在 | 通过 |
 | Practice 内部相对链接（`a[href]`） | 抽查通过，**无失效相对路径** |
-| `index.html` 含 sop11-web / sop12-api / sop13-platform | 通过 |
+| `index.html` 含 sop11-jieba / sop12-web / sop13-api / sop14-platform | 通过 |
 | 页脚导航链 6→7→…→13 | 通过 |
 | books.toscrape.com 示例抓取（20 个 `product_pod`） | 通过（需代理/外网时） |
 | 示例代码依赖 | 11：`requests`+`beautifulsoup4`；12：`requests`；8–10/13：`numpy`/`pandas`/`matplotlib`/`streamlit`（按页说明安装） |
@@ -83,7 +84,7 @@
 
 ## 6. 遗留问题
 
-1. **Presentations 实验11**（`11-web.html`）目前为占位页，完整演示文稿待后续补齐；Practice 实验页已完整。  
+1. **Presentations 实验12**（`12-web.html`）目前为占位页，完整演示文稿待后续补齐；Practice 实验页已完整。  
 2. **Presentations 12/13** 由旧 11/12 文稿复制对齐编号，讲稿标题可能仍带旧“实验序号”字样，需人工润色。  
 3. 部分教室网络无法直连 books.toscrape.com / jsonplaceholder 时，需按页面说明改用**本地保存的 HTML/JSON** 降级完成练习。  
 4. `requests` 抓取英镑符号时建议设置 `resp.encoding = "utf-8"`（实验11首页示例已注明）。  
