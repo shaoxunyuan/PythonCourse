@@ -17,8 +17,8 @@
           <li>
             <a class="lv1" href="#p1">1. 练习</a>
             <div class="lv2">
-              <a href="#p1-1"><span class="n">1.1</span>什么是 Claude Code</a>
-              <a href="#p1-2"><span class="n">1.2</span>什么是 DeepSeek API Key</a>
+              <a href="#p1-1"><span class="n">1.1</span>Claude Code 简介</a>
+              <a href="#p1-2"><span class="n">1.2</span>DeepSeek API Key</a>
               <a href="#p1-3"><span class="n">1.3</span>前置检查 Node / npm</a>
               <a href="#p1-4"><span class="n">1.4</span>安装 Claude Code</a>
               <a href="#p1-5"><span class="n">1.5</span>配置跳过账号认证</a>
@@ -68,34 +68,34 @@
           </div>
           <div>
             <strong>练习方式</strong>
-            <span>Windows PowerShell 本地操作；提交截图与验证输出（严禁提交真实 Key）</span>
+            <span>Windows PowerShell 本地操作；提交截图与验证输出（Key 展示请马赛克）</span>
           </div>
         </div>
 
         <div class="book-callout" style="margin-top: 14px;">
-          <strong>安全提醒</strong>：API Key 等同于密码。本页配置示例一律<strong>马赛克</strong>展示。作业与截图中请自行打码；不要把 Key 写入公开仓库、聊天记录或同学群。
+          <strong>安全提醒</strong>：API Key 等同于密码。本页配置示例一律<strong>马赛克</strong>展示；作业与截图请提交已打码版本，Key 仅保存在本机私有配置中。
         </div>
 
         <section class="exercise" id="p1">
           <h2>1. 练习</h2>
 
-          <h3 id="p1-1">1.1 什么是 Claude Code？有什么用？</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);"><strong>Claude Code</strong> 是 Anthropic 提供的终端侧 AI 编程助手（命令行工具）。你可以在项目目录里用自然语言描述需求，它会读文件、写代码、运行命令并迭代修复。</p>
+          <h3 id="p1-1">1.1 Claude Code 简介</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);"><strong>Claude Code</strong> 是 Anthropic 提供的终端侧 AI 编程助手。在项目目录里用自然语言描述需求，它会读文件、写代码、运行命令并迭代修复。</p>
           <ul>
-            <li><strong>用途</strong>：脚手架生成、改 bug、补测试、解释陌生代码、按步骤完成小项目。</li>
-            <li><strong>形态</strong>：安装后得到 <code>claude</code> 命令；可交互对话，也可用 <code>claude -p "…"</code> 做一次性提问。</li>
-            <li><strong>本课做法</strong>：不登录 Anthropic 官方账号，改为通过兼容接口调用 <strong>DeepSeek</strong> 的大模型能力。</li>
+            <li><strong>常见用途</strong>：脚手架生成、改 bug、补测试、解释代码、按步骤完成小项目。</li>
+            <li><strong>使用形态</strong>：安装后得到 <code>claude</code> 命令；可交互对话，也可用 <code>claude -p "…"</code> 做一次性提问。</li>
+            <li><strong>本课做法</strong>：通过 Anthropic 兼容接口连接 <strong>DeepSeek</strong>，使用自己的 API Key 完成课堂任务。</li>
           </ul>
-          <div class="check-point"><strong>检查点：</strong>能用一句话说明 Claude Code 是“终端里的 AI 编程助手”，而不是 Python 标准库。</div>
+          <div class="check-point"><strong>检查点：</strong>能用一句话说明 Claude Code 是终端里的 AI 编程助手。</div>
 
-          <h3 id="p1-2">1.2 什么是 DeepSeek API Key？</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);"><strong>API Key</strong> 是调用云端模型服务的身份凭证。DeepSeek 提供与 Anthropic 兼容的接口地址；把 Claude Code 的请求基址与鉴权改成 DeepSeek 后，即可用自己的额度调用模型，而无需 Claude 官方登录。</p>
+          <h3 id="p1-2">1.2 DeepSeek API Key</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);"><strong>API Key</strong> 是调用云端模型服务的身份凭证。DeepSeek 提供 Anthropic 兼容端点；把 Claude Code 的请求基址与鉴权指向 DeepSeek 后，即可用自己的额度调用模型。</p>
           <ul>
             <li>在 DeepSeek 开放平台创建 Key，格式通常以 <code>sk-</code> 开头。</li>
             <li>本课配置写入用户目录 <code>%USERPROFILE%\.claude\settings.json</code> 的 <code>env</code> 字段。</li>
-            <li>必须使用 <code>ANTHROPIC_AUTH_TOKEN</code>（不要只用 <code>ANTHROPIC_API_KEY</code>，后者更容易触发官方登录校验）。</li>
+            <li>鉴权字段使用 <code>ANTHROPIC_AUTH_TOKEN</code>（配合 <code>ANTHROPIC_BASE_URL</code>），以便走 DeepSeek 兼容通道。</li>
           </ul>
-          <div class="check-point"><strong>检查点：</strong>理解 Key 是私密凭证；知道本课用 DeepSeek 的 Anthropic 兼容端点。</div>
+          <div class="check-point"><strong>检查点：</strong>理解 Key 是私密凭证；知道本课使用 DeepSeek 的 Anthropic 兼容端点。</div>
 
           <h3 id="p1-3">1.3 前置检查（Node / npm）</h3>
           <p style="margin: 0 0 10px; color: var(--ink-light);">Claude Code 通过 npm 全局安装，需要 <strong>Node.js 18+</strong>。在 PowerShell 中执行：</p>
@@ -117,11 +117,11 @@ npm cache clean --force</code></pre>
 
 where.exe claude
 claude --version</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">预期 <code>claude --version</code> 输出类似 <code>2.x.x (Claude Code)</code>。若提示不是命令：关闭并重新打开 PowerShell，确认 npm 全局目录在 PATH 中。</p>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">预期 <code>claude --version</code> 输出类似 <code>2.x.x (Claude Code)</code>。若命令未识别：关闭并重新打开 PowerShell，确认 npm 全局目录在 PATH 中。</p>
           <div class="check-point"><strong>检查点：</strong><code>where.exe claude</code> 能找到入口，且版本号可打印。</div>
 
           <h3 id="p1-5">1.5 配置 DeepSeek（跳过 Claude 账号认证）</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">推荐编辑 <code>%USERPROFILE%\.claude\settings.json</code>（对所有终端生效，且不污染系统环境变量）。先备份旧文件：</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">推荐编辑 <code>%USERPROFILE%\.claude\settings.json</code>（对所有终端生效，配置写在 Claude Code 私有目录）。先备份旧文件：</p>
           <pre><code class="language-powershell">New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude" | Out-Null
 if (Test-Path "$env:USERPROFILE\.claude\settings.json") {
   Copy-Item "$env:USERPROFILE\.claude\settings.json" `
@@ -147,22 +147,22 @@ if (Test-Path "$env:USERPROFILE\.claude\settings.json") {
               <li><code>ANTHROPIC_AUTH_TOKEN</code>：填你的 DeepSeek API Key（展示时务必马赛克）。</li>
               <li><code>ANTHROPIC_MODEL</code> 等：主模型与 Haiku/Sonnet/Opus 位映射；以控制台实际可用模型为准（也可用 <code>deepseek-chat</code> / <code>deepseek-reasoner</code>）。</li>
             </ul>
-            只要同时设置了 <code>ANTHROPIC_BASE_URL</code> + <code>ANTHROPIC_AUTH_TOKEN</code>，Claude Code 通常不会走官方登录流程。
+            同时设置 <code>ANTHROPIC_BASE_URL</code> 与 <code>ANTHROPIC_AUTH_TOKEN</code> 后，即可直接使用 DeepSeek 通道。
           </div>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">可选：在 <code>%USERPROFILE%\.claude.json</code> 顶层加入 <code>"hasCompletedOnboarding": true</code> 以跳过首次引导；可选执行 <code>claude logout</code> 清理旧官方登录态。</p>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">可选：在 <code>%USERPROFILE%\.claude.json</code> 顶层加入 <code>"hasCompletedOnboarding": true</code> 以跳过首次引导；若曾登录过官方账号，可执行 <code>claude logout</code> 后再测连通。</p>
           <div class="check-point"><strong>检查点：</strong>settings.json 是合法 JSON（无注释、无尾逗号），且 Token 为你自己的 Key。</div>
 
           <h3 id="p1-6">1.6 验证连通性</h3>
           <pre><code class="language-powershell">claude --version
 claude -p "只回复：OK"</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">预期只输出 <code>OK</code>。这说明已绕过账号验证并走通 DeepSeek。注意：settings 里的 <code>env</code> 只注入 Claude Code 进程，在外层 PowerShell 里 <code>echo $env:ANTHROPIC_BASE_URL</code> 为空是正常的。</p>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">预期只输出 <code>OK</code>，说明已走通 DeepSeek。settings 里的 <code>env</code> 只注入 Claude Code 进程，因此外层 PowerShell 中 <code>echo $env:ANTHROPIC_BASE_URL</code> 为空属于正常现象。</p>
           <div class="check-point"><strong>检查点：</strong><code>claude -p "只回复：OK"</code> 返回 <code>OK</code>。</div>
 
           <h3 id="p1-7">1.7 安装 pygame 依赖（临时国内源）</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">Python 3.14 下官方 <code>pygame</code> 可能没有预编译包。推荐用社区版 <code>pygame-ce</code>（导入名仍是 <code>import pygame</code>）：</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">较新的 Python（如 3.14）可优先安装社区版 <code>pygame-ce</code>（导入名仍是 <code>import pygame</code>）：</p>
           <pre><code class="language-powershell">python -m pip install pygame-ce -i https://pypi.tuna.tsinghua.edu.cn/simple
 python -c "import pygame; print(pygame.version.ver, pygame.version.SDL)"</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);"><code>-i</code> 只对本次命令生效，不会改 pip 全局配置。</p>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><code>-i</code> 只对本次命令生效，适合课堂临时加速下载。</p>
           <div class="check-point"><strong>检查点：</strong>能成功 <code>import pygame</code> 并打印版本。</div>
 
           <h3 id="p1-8">1.8 完整生成小游戏的 Prompt</h3>
@@ -241,14 +241,14 @@ python snake_pygame.py --smoke      # 预期：PYGAME SMOKE OK</code></pre>
           <table>
             <thead><tr><th>现象</th><th>处理</th></tr></thead>
             <tbody>
-              <tr><td><code>claude</code> 不是命令</td><td>重开终端；检查 npm prefix 是否在 PATH；重装全局包</td></tr>
-              <tr><td>仍要求登录 Anthropic</td><td>确认使用 <code>ANTHROPIC_AUTH_TOKEN</code> + <code>ANTHROPIC_BASE_URL</code>；执行 <code>claude logout</code></td></tr>
-              <tr><td>401 / invalid api key</td><td>Key 错误或余额不足；到 DeepSeek 控制台检查</td></tr>
-              <tr><td>model not found</td><td>改成控制台实际模型名（如 <code>deepseek-chat</code>）</td></tr>
-              <tr><td>PowerShell 禁止运行脚本</td><td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td></tr>
-              <tr><td>pygame 安装编译失败</td><td>改用 <code>pygame-ce</code>；Python 过新时尤其常见</td></tr>
-              <tr><td>提示不认识自定义模型名</td><td>多为警告，通常不影响调用</td></tr>
-              <tr><td>截图/作业泄露 Key</td><td>务必马赛克；泄露后立即在控制台作废并重建</td></tr>
+              <tr><td><code>claude</code> 命令未识别</td><td>重开终端；检查 npm prefix 是否在 PATH；重装全局包</td></tr>
+              <tr><td>仍进入 Anthropic 登录流程</td><td>确认已配置 <code>ANTHROPIC_AUTH_TOKEN</code> + <code>ANTHROPIC_BASE_URL</code>；执行 <code>claude logout</code> 后再试</td></tr>
+              <tr><td>401 / invalid api key</td><td>到 DeepSeek 控制台核对 Key 与余额</td></tr>
+              <tr><td>model not found</td><td>改成控制台实际可用模型名（如 <code>deepseek-chat</code>）</td></tr>
+              <tr><td>PowerShell 脚本执行策略限制</td><td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td></tr>
+              <tr><td>pygame 安装编译失败</td><td>改用 <code>pygame-ce</code>（较新 Python 更常见）</td></tr>
+              <tr><td>提示不认识自定义模型名</td><td>多为提示信息，通常仍可正常调用</td></tr>
+              <tr><td>需要展示配置</td><td>截图前先马赛克；若已泄露，到控制台作废并重建 Key</td></tr>
             </tbody>
           </table>
         </section>
@@ -295,7 +295,7 @@ python snake_pygame.py --smoke      # 预期：PYGAME SMOKE OK</code></pre>
           </ol>
 
           <h3 id="p3-3">3.3 实验提交</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">按雨课堂要求提交：版本截图、马赛克后的配置截图、<code>OK</code> 连通截图、selftest/smoke 输出、简短总结。<strong>禁止提交未打码的 API Key。</strong></p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">按雨课堂要求提交：版本截图、已马赛克的配置截图、<code>OK</code> 连通截图、selftest/smoke 输出、简短总结。提交材料中的 Key 均保持打码状态。</p>
         </section>
       </article>
     </main>

@@ -356,25 +356,25 @@
       </section>
 
       <section data-page="02">
-        <h2>Claude Code 是什么？</h2>
+        <h2>Claude Code 简介</h2>
         <ul>
-          <li><strong>是什么</strong>：Anthropic 的命令行 AI 编程工具（<code>claude</code> 命令）</li>
-          <li><strong>能做什么</strong>：读项目、写代码、跑命令、修错误、补测试</li>
-          <li><strong>不是什么</strong>：不是 Python 库，也不是必须登录网页版 Claude 才能写代码</li>
+          <li>Anthropic 的命令行 AI 编程工具（<code>claude</code> 命令）</li>
+          <li>可在项目中读文件、写代码、运行命令、修复错误、补充测试</li>
+          <li>本课通过兼容接口连接 DeepSeek，使用自己的 API Key 完成任务</li>
         </ul>
-        <div class="band band-blue">本课重点：把它接到 DeepSeek，用自己的 API Key 完成课堂任务。</div>
+        <div class="band band-blue">重点：工具链配置 + Prompt 驱动开发。</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>02</span></div>
       </section>
 
       <section data-page="03">
-        <h2>DeepSeek API Key 是什么？</h2>
+        <h2>DeepSeek API Key</h2>
         <div class="term-table">
           <div class="k">API Key</div><div>调用云端模型的私密凭证，通常以 sk- 开头</div>
           <div class="k">兼容端点</div><div>https://api.deepseek.com/anthropic</div>
-          <div class="k">为何用它</div><div>跳过 Anthropic 账号登录，按 DeepSeek 额度计费</div>
-          <div class="k">安全</div><div>等同密码：截图/作业必须马赛克，禁止提交仓库</div>
+          <div class="k">本课用途</div><div>接入 DeepSeek，按自己的额度完成课堂调用</div>
+          <div class="k">展示方式</div><div>配置可演示，Key 一律马赛克</div>
         </div>
-        <div class="band band-orange">展示配置可以，真实 Key 必须打码：sk-********************************</div>
+        <div class="band band-orange">示例形态：sk-********************************</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>03</span></div>
       </section>
 
@@ -409,7 +409,7 @@ claude --version
   "skipDangerousModePermissionPrompt": true
 }
         </code></pre>
-        <div class="band band-blue">关键：用 ANTHROPIC_AUTH_TOKEN，不要只配 ANTHROPIC_API_KEY。</div>
+        <div class="band band-blue">关键字段：ANTHROPIC_BASE_URL + ANTHROPIC_AUTH_TOKEN。</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>05</span></div>
       </section>
 
@@ -445,7 +445,7 @@ claude -p "只回复：OK"
           <li>规则抽到 <code>SnakeGame</code>；pygame 只管绘制与事件</li>
           <li><code>--selftest</code>：无窗口断言，输出 SELFTEST PASSED</li>
           <li><code>--smoke</code>：dummy 视频驱动跑 3 帧，输出 PYGAME SMOKE OK</li>
-          <li>失败必须自修重跑，不要卡在窗口里</li>
+          <li>失败后自行修复并重跑，用验证命令确认通过</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>08</span></div>
       </section>
@@ -468,11 +468,11 @@ python snake_pygame.py --smoke
       <section data-page="10">
         <h2>注意事项</h2>
         <ul>
-          <li>Key 泄露风险：作业截图必须马赛克</li>
-          <li>模型名以 DeepSeek 控制台为准；不认识自定义模型多为警告</li>
-          <li>Python 3.14 优先 pygame-ce；官方 pygame 可能缺 wheel</li>
-          <li>教室网络若慢：npm 用 npmmirror，pip 用清华源</li>
-          <li>本课训练的是「工具链 + Prompt」，不是手写每一行游戏逻辑</li>
+          <li>作业截图中的 Key 保持马赛克</li>
+          <li>模型名以 DeepSeek 控制台实际可用为准</li>
+          <li>较新 Python 可优先使用 pygame-ce</li>
+          <li>网络较慢时：npm 用 npmmirror，pip 用清华源</li>
+          <li>本课重点：工具链配置与 Prompt 驱动开发</li>
         </ul>
         <div class="band band-orange">提交前自查：版本号、OK 连通、两项验证输出、Key 已打码。</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>10</span></div>
