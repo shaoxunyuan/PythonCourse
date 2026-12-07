@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>实验12：Claude Code 与 DeepSeek API 实战（贪吃蛇）</title>
+  <title>实验12：Claude Code 与 DeepSeek API 实战</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./practice.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -24,7 +24,7 @@
               <a href="#p1-5"><span class="n">1.5</span>配置跳过账号认证</a>
               <a href="#p1-6"><span class="n">1.6</span>验证连通性</a>
               <a href="#p1-7"><span class="n">1.7</span>安装 pygame 依赖</a>
-              <a href="#p1-8"><span class="n">1.8</span>完整贪吃蛇 Prompt</a>
+              <a href="#p1-8"><span class="n">1.8</span>完整游戏 Prompt</a>
               <a href="#p1-9"><span class="n">1.9</span>运行与操作</a>
               <a href="#p1-10"><span class="n">1.10</span>注意事项</a>
             </div>
@@ -33,7 +33,7 @@
             <a class="lv1" href="#p2">2. 任务</a>
             <div class="lv2">
               <a href="#p2-1"><span class="n">2.1</span>任务 A：完成安装配置</a>
-              <a href="#p2-2"><span class="n">2.2</span>任务 B：用 Prompt 生成贪吃蛇</a>
+              <a href="#p2-2"><span class="n">2.2</span>任务 B：用 Prompt 生成小游戏</a>
               <a href="#p2-3"><span class="n">2.3</span>任务 C：通过两项自动验证</a>
             </div>
           </li>
@@ -54,8 +54,8 @@
         <div class="practice-breadcrumb">
           <a href="./">Practice</a><span class="sep">/</span>实验12
         </div>
-        <h1>实验12：Claude Code 与 DeepSeek API 实战（贪吃蛇）</h1>
-        <p class="practice-lead">安装 Claude Code，配置自己的 DeepSeek API Key（跳过 Anthropic 账号登录），再用完整 Prompt 让 AI 从零生成 pygame 贪吃蛇，并通过自动测试验证。</p>
+        <h1>实验12：Claude Code 与 DeepSeek API 实战</h1>
+        <p class="practice-lead">安装 Claude Code，配置自己的 DeepSeek API Key（跳过 Anthropic 账号登录），再用完整 Prompt 让 AI 从零生成可验证的 pygame 小游戏，并通过自动测试验证。</p>
 
         <div class="meta-row">
           <div>
@@ -165,7 +165,7 @@ python -c "import pygame; print(pygame.version.ver, pygame.version.SDL)"</code><
           <p style="margin: 16px 0 10px; color: var(--ink-light);"><code>-i</code> 只对本次命令生效，不会改 pip 全局配置。</p>
           <div class="check-point"><strong>检查点：</strong>能成功 <code>import pygame</code> 并打印版本。</div>
 
-          <h3 id="p1-8">1.8 完整生成贪吃蛇的 Prompt</h3>
+          <h3 id="p1-8">1.8 完整生成小游戏的 Prompt</h3>
           <p style="margin: 0 0 10px; color: var(--ink-light);">在桌面目录打开 PowerShell，执行 <code>claude</code> 进入交互模式，粘贴下面<strong>完整提示词</strong>（请把工作目录改成你自己的路径）：</p>
           <pre><code class="language-text">工作目录是 C:\Users\你的用户名\Desktop，请从零开始完成环境检查、依赖安装和游戏开发，不要假设任何依赖已经装好。
 
@@ -263,7 +263,7 @@ python snake_pygame.py --smoke      # 预期：PYGAME SMOKE OK</code></pre>
             <li>提交一张<strong>已马赛克 Key</strong>的配置截图或文本，以及 <code>claude -p "只回复：OK"</code> 的输出截图。</li>
           </ol>
 
-          <h3 id="p2-2">2.2 任务 B：用完整 Prompt 生成贪吃蛇</h3>
+          <h3 id="p2-2">2.2 任务 B：用完整 Prompt 生成小游戏</h3>
           <ol>
             <li>在自己的工作目录粘贴本页完整 Prompt（改路径）。</li>
             <li>得到单文件 <code>snake_pygame.py</code>。</li>
