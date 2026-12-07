@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python random 随机数应用 · Python 高级应用</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/monokai.css">
+  <style>
+    :root {
+      --ink: #12141a;
+      --ink-soft: #3d4450;
+      --muted: #7a8290;
+      --line: #d8dde6;
+      --code-bg: #e7edf4;
+      --surface: #ffffff;
+      --paper: #f4f5f7;
+      --accent: #0d9488;
+      --accent-deep: #0f766e;
+      --blue-bg: #e8f0fe;
+      --blue-ink: #1e3a5f;
+      --green-bg: #e6f6ed;
+      --green-ink: #14532d;
+      --orange-bg: #fff1e6;
+      --orange-ink: #9a3412;
+      --gray-bg: #eef0f3;
+      --font: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+    }
+
+    .reveal {
+      font-family: var(--font);
+      font-size: 30px;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section {
+      padding: 40px 52px 68px;
+      box-sizing: border-box;
+      background:
+        linear-gradient(180deg, #fbfbfc 0%, var(--surface) 42%, #f7f8fa 100%);
+    }
+    .reveal .slides section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 120px, transparent 320px);
+    }
+
+    .reveal h1, .reveal h2 {
+      color: var(--ink);
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.65em;
+      font-size: 1.22em;
+      line-height: 1.25;
+      position: relative;
+      padding-bottom: 0.35em;
+    }
+    .reveal h1::after, .reveal h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .reveal h1 { font-size: 1.55em; letter-spacing: -0.03em; }
+    .reveal p, .reveal li { color: var(--ink); line-height: 1.55; font-weight: 450; }
+    .reveal ul {
+      margin: 0.35em 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .reveal ul > li {
+      margin: 0.42em 0;
+      padding-left: 1.05em;
+      position: relative;
+    }
+    .reveal ul > li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 0.42em;
+      height: 2px;
+      background: var(--accent);
+    }
+    .reveal a { color: var(--accent-deep); }
+    .reveal .subtitle {
+      color: var(--ink-soft);
+      font-size: 0.82em;
+      font-weight: 500;
+      margin: -0.15em 0 0.15em;
+      letter-spacing: -0.01em;
+    }
+    .reveal .small {
+      font-size: 0.7em;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .reveal pre {
+      width: 100%;
+      box-shadow: none !important;
+      border: none !important;
+      border-left: 3px solid var(--accent) !important;
+      background: var(--code-bg) !important;
+      padding: 0.75em 0.95em !important;
+      margin: 0.45em 0 0.75em;
+      border-radius: 0;
+    }
+    .reveal pre code {
+      background: transparent !important;
+      color: var(--ink) !important;
+      font-family: var(--mono);
+      font-size: 0.68em;
+      font-weight: 450;
+      line-height: 1.48;
+      max-height: none;
+      padding: 0 !important;
+      tab-size: 4;
+    }
+    .reveal section.dense pre code { font-size: 0.58em; line-height: 1.42; }
+    .reveal code {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      color: var(--ink);
+      padding: 0.06em 0.28em;
+      border-radius: 2px;
+      font-size: 0.92em;
+      font-weight: 500;
+    }
+    .reveal pre code .hljs-comment,
+    .reveal pre code .hljs-quote { color: #64748b !important; font-style: italic; }
+    .reveal pre code .hljs-keyword,
+    .reveal pre code .hljs-selector-tag,
+    .reveal pre code .hljs-built_in { color: #0b6e99 !important; font-weight: 600; }
+    .reveal pre code .hljs-string { color: var(--accent-deep) !important; }
+    .reveal pre code .hljs-number { color: #b45309 !important; }
+    .reveal pre code .hljs-title,
+    .reveal pre code .hljs-title.class_,
+    .reveal pre code .hljs-title.function_ { color: #1d4ed8 !important; }
+
+    .band {
+      padding: 0.5em 0.8em;
+      margin: 0.5em 0;
+      font-size: 0.78em;
+      line-height: 1.45;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+    }
+    .band-blue { background: var(--blue-bg); color: var(--blue-ink); border-left-color: #3b82f6; }
+    .band-green { background: var(--green-bg); color: var(--green-ink); border-left-color: #22c55e; }
+    .band-orange { background: var(--orange-bg); color: var(--orange-ink); border-left-color: #f97316; }
+    .band-gray { background: var(--gray-bg); color: var(--ink); border-left-color: var(--line); }
+
+    .students {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 8.5em));
+      gap: 0.75em;
+      margin: 1.15em 0 1em;
+    }
+    .students .chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--accent);
+      padding: 0.65em 0.75em;
+      font-size: 0.78em;
+      text-align: center;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+    .students .chip strong {
+      display: inline-block;
+      margin-top: 0.15em;
+      font-size: 1.15em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1em;
+      margin-top: 0.45em;
+    }
+    .two-col .col-head {
+      padding: 0.38em 0.7em;
+      font-weight: 650;
+      font-size: 0.76em;
+      margin-bottom: 0.35em;
+      letter-spacing: -0.01em;
+      border-left: 3px solid transparent;
+    }
+    .two-col .col-head.blue {
+      background: var(--blue-bg);
+      color: var(--blue-ink);
+      border-left-color: #3b82f6;
+    }
+    .two-col .col-head.green {
+      background: var(--green-bg);
+      color: var(--green-ink);
+      border-left-color: #22c55e;
+    }
+    .two-col .col-head.orange {
+      background: var(--orange-bg);
+      color: var(--orange-ink);
+      border-left-color: #f97316;
+    }
+    .two-col ul { margin-top: 0; font-size: 0.8em; }
+    .two-col pre { margin-bottom: 0.45em; }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.7em;
+      margin-top: 0.5em;
+      font-size: 0.72em;
+    }
+    .three-col .box {
+      background: var(--gray-bg);
+      padding: 0.55em 0.65em;
+      min-height: 7.5em;
+    }
+    .three-col .box strong {
+      display: block;
+      margin-bottom: 0.35em;
+      font-size: 1.05em;
+      color: var(--ink);
+    }
+
+    .term-table {
+      display: grid;
+      grid-template-columns: 8em 1fr;
+      gap: 0.4em 0.9em;
+      margin-top: 0.75em;
+      font-size: 0.78em;
+      align-items: stretch;
+    }
+    .term-table .k {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 0.28em 0.5em;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    }
+    .term-table > div:nth-child(even) {
+      display: flex;
+      align-items: center;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      padding: 0.2em 0;
+    }
+
+    .flow-list {
+      margin-top: 0.65em;
+      display: grid;
+      gap: 0.4em;
+      font-size: 0.76em;
+    }
+    .flow-list .row {
+      display: grid;
+      grid-template-columns: 2.4em 1fr;
+      gap: 0.55em;
+      align-items: stretch;
+    }
+    .flow-list .n {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.9em;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 1.7em;
+    }
+    .flow-list .row > div:last-child {
+      background: var(--gray-bg);
+      padding: 0.35em 0.65em;
+      display: flex;
+      align-items: center;
+      color: var(--ink);
+    }
+
+    .file-box {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 0.65em 0.9em;
+      font-size: 0.72em;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0.45em 0 0.75em;
+      white-space: pre-wrap;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: 3.2em 1fr;
+      gap: 0.6em;
+      align-items: center;
+      margin: 0.4em 0;
+      font-size: 0.8em;
+    }
+    .mode-row .tag {
+      font-family: var(--mono);
+      font-weight: 700;
+      text-align: center;
+      padding: 0.35em 0;
+      background: var(--code-bg);
+    }
+    .mode-row.warn .tag {
+      background: var(--orange-bg);
+      color: var(--orange-ink);
+    }
+
+    .parse-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 0.4em;
+      align-items: center;
+      margin: 0.6em 0;
+      font-size: 0.72em;
+    }
+    .parse-flow .cell {
+      background: var(--gray-bg);
+      padding: 0.45em 0.55em;
+      text-align: center;
+      font-family: var(--mono);
+    }
+    .parse-flow .arrow { color: var(--muted); font-family: var(--mono); }
+
+    .goals li {
+      font-size: 0.95em;
+      margin: 0.55em 0 !important;
+    }
+
+    .slide-footer {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-family: var(--mono);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      pointer-events: none;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .slide-footer span:last-child {
+      color: var(--accent-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reveal .controls { color: var(--accent); }
+    .reveal .progress {
+      color: var(--accent);
+      height: 2px;
+      background: rgba(13, 148, 136, 0.12);
+    }
+    .reveal .slide-number { display: none; }
+
+    .back-link {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 30;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      text-decoration: none !important;
+      color: var(--accent-deep) !important;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .back-link:hover {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .slides section { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="index.html">← 演示列表</a>
+  <div class="reveal">
+    <div class="slides">
+      <section data-page="01">
+        <h1>Python random 随机数应用</h1>
+        <p class="subtitle">标准库随机抽样 · 与 string / collections / datetime 组合</p>
+        <ul class="goals">
+          <li>认识 random 常用函数</li>
+          <li>组合 string：密码与验证码</li>
+          <li>组合 collections：抽奖、分组、洗牌发牌</li>
+          <li>组合 datetime / time：随机日期与日志时间戳</li>
+        </ul>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>01</span></div>
+      </section>
+
+      <section data-page="02">
+        <h2>环境准备</h2>
+        <ul>
+          <li>打开 PowerShell：<code>Win + X</code>，或开始菜单搜索 PowerShell</li>
+          <li>确认 Python：<code>python --version</code></li>
+          <li><code>random</code> / <code>string</code> / <code>collections</code> / <code>datetime</code> / <code>time</code> 均为标准库</li>
+        </ul>
+        <pre><code class="language-powershell" data-trim>
+python -c "import random, string; print('OK')"
+        </code></pre>
+        <div class="band band-green">标准库随 Python 自带，导入即可使用。</div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>02</span></div>
+      </section>
+
+      <section data-page="03" class="compact">
+        <h2>第三方包时的临时国内源</h2>
+        <p class="small">本主题模块无需安装；若安装其他第三方包，可用：</p>
+        <pre><code class="language-powershell" data-trim>
+python -m pip install 包名 -i https://pypi.tuna.tsinghua.edu.cn/simple
+        </code></pre>
+        <div class="band band-blue"><code>-i</code> 只作用于当前命令，适合课堂临时加速。</div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>03</span></div>
+      </section>
+
+      <section data-page="04" class="compact">
+        <h2>random 常用函数</h2>
+        <div class="term-table">
+          <div class="k">random()</div><div>[0.0, 1.0) 浮点数</div>
+          <div class="k">randint(a,b)</div><div>闭区间整数</div>
+          <div class="k">choice(seq)</div><div>随机取 1 个元素</div>
+          <div class="k">sample(pop,k)</div><div>无放回取 k 个</div>
+          <div class="k">choices(...)</div><div>可放回；可设 weights</div>
+          <div class="k">shuffle(x)</div><div>原地打乱列表</div>
+          <div class="k">seed(n)</div><div>固定种子，便于复现</div>
+        </div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>04</span></div>
+      </section>
+
+      <section data-page="05" class="compact">
+        <h2>random + string：密码</h2>
+        <pre><code class="language-python" data-trim>
+import random, string
+
+alphabet = string.ascii_letters + string.digits + "!@#$%"
+pwd = "".join(random.choice(alphabet) for _ in range(12))
+print(pwd)
+        </code></pre>
+        <div class="band band-green">字符集决定密码空间；长度决定强度。</div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>05</span></div>
+      </section>
+
+      <section data-page="06" class="compact">
+        <h2>random + string：验证码</h2>
+        <pre><code class="language-python" data-trim>
+import random
+
+alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+code = "".join(random.choices(alphabet, k=4))
+print(code)
+        </code></pre>
+        <ul>
+          <li><code>choices</code>：允许重复</li>
+          <li><code>sample</code>：字符互异</li>
+          <li>可去掉 0/O、1/I 等易混淆字符</li>
+        </ul>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>06</span></div>
+      </section>
+
+      <section data-page="07" class="compact">
+        <h2>random + collections：抽奖</h2>
+        <pre><code class="language-python" data-trim>
+import random
+from collections import Counter
+
+names = ["张三", "李四", "王五", "赵六"]
+weights = [1, 1, 2, 3]
+print(random.choices(names, weights=weights, k=2))
+        </code></pre>
+        <div class="band band-blue">权重越大，被抽中的相对频率越高；可用 Counter 做模拟统计。</div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>07</span></div>
+      </section>
+
+      <section data-page="08" class="compact">
+        <h2>随机分组 · 洗牌发牌</h2>
+        <ul>
+          <li>分组：<code>shuffle</code> 名单后按固定人数切片，或写入 <code>defaultdict(list)</code></li>
+          <li>发牌：生成 52 张牌 → <code>shuffle</code> → <code>deque.popleft()</code> 依次发给玩家</li>
+          <li><code>namedtuple</code> 可简洁表示牌面（suit, rank）</li>
+        </ul>
+        <div class="band band-green">洗牌保证顺序随机；发牌过程保持牌不重复。</div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>08</span></div>
+      </section>
+
+      <section data-page="09" class="compact">
+        <h2>random + datetime / time</h2>
+        <pre><code class="language-python" data-trim>
+from datetime import date, timedelta, datetime
+import random, time
+
+start, end = date(2024,1,1), date(2026,12,31)
+d = start + timedelta(days=random.randint(0, (end-start).days))
+
+ts = random.uniform(time.time()-7*86400, time.time())
+print(d, datetime.fromtimestamp(ts))
+        </code></pre>
+        <div class="band band-orange">日期用天数偏移；日志时间戳可用时间戳区间上的均匀抽样。</div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>09</span></div>
+      </section>
+
+      <section data-page="10">
+        <h2>要点回顾</h2>
+        <ul>
+          <li>标准库导入即可；第三方包才需要 pip 与临时国内源</li>
+          <li><code>choice</code> / <code>sample</code> / <code>choices</code> / <code>shuffle</code> 分工明确</li>
+          <li>string 提供字符表；collections 便于统计与发牌结构</li>
+          <li>datetime / time 支撑随机日期与日志时间模拟</li>
+        </ul>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>10</span></div>
+      </section>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: false,
+      transition: 'fade',
+      plugins: [RevealHighlight]
+    });
+  </script>
+</body>
+</html>

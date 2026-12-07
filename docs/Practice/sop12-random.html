@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验12：Python random 随机数应用</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./practice.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+  <div class="book-shell practice-page">
+    <aside class="book-sidebar" aria-label="本页目录">
+      <div class="toc-scroll">
+        <div class="toc__title">目录</div>
+        <ul class="book-nav toc">
+          <li>
+            <a class="lv1" href="#p1">1. 练习</a>
+            <div class="lv2">
+              <a href="#p1-1"><span class="n">1.1</span>打开 PowerShell 与环境确认</a>
+              <a href="#p1-2"><span class="n">1.2</span>random 标准库导入</a>
+              <a href="#p1-3"><span class="n">1.3</span>常用随机函数速览</a>
+              <a href="#p1-4"><span class="n">1.4</span>random + string：随机密码</a>
+              <a href="#p1-5"><span class="n">1.5</span>random + string：验证码</a>
+              <a href="#p1-6"><span class="n">1.6</span>random + collections：抽奖</a>
+              <a href="#p1-7"><span class="n">1.7</span>random + collections：随机分组</a>
+              <a href="#p1-8"><span class="n">1.8</span>random + collections：洗牌发牌</a>
+              <a href="#p1-9"><span class="n">1.9</span>random + datetime：随机日期</a>
+              <a href="#p1-10"><span class="n">1.10</span>random + time：模拟日志时间戳</a>
+              <a href="#p1-11"><span class="n">1.11</span>常见问题</a>
+            </div>
+          </li>
+          <li>
+            <a class="lv1" href="#p2">2. 任务</a>
+            <div class="lv2">
+              <a href="#p2-1"><span class="n">2.1</span>任务 A：密码与验证码</a>
+              <a href="#p2-2"><span class="n">2.2</span>任务 B：抽奖 / 分组 / 发牌</a>
+              <a href="#p2-3"><span class="n">2.3</span>任务 C：随机日期与日志时间</a>
+            </div>
+          </li>
+          <li>
+            <a class="lv1" href="#p3">3. 实验结果与作业</a>
+            <div class="lv2">
+              <a href="#p3-1"><span class="n">3.1</span>结果要求</a>
+              <a href="#p3-2"><span class="n">3.2</span>作业内容</a>
+              <a href="#p3-3"><span class="n">3.3</span>实验提交</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="book-main">
+      <article class="article">
+        <div class="practice-breadcrumb">
+          <a href="./">Practice</a><span class="sep">/</span>实验12
+        </div>
+        <h1>实验12：Python random 随机数应用</h1>
+        <p class="practice-lead">掌握 <code>random</code> 标准库，并结合 <code>string</code>、<code>collections</code>、<code>datetime</code> / <code>time</code> 完成密码与验证码、抽奖分组发牌、随机日期与日志时间戳等小程序。</p>
+
+        <div class="meta-row">
+          <div>
+            <strong>本课目标</strong>
+            <span>熟练使用 random 常用函数，并与 string / collections / datetime / time 组合解决实际小问题</span>
+          </div>
+          <div>
+            <strong>项目阶段</strong>
+            <span>标准库综合应用：随机抽样、序列打乱、时间戳模拟</span>
+          </div>
+          <div>
+            <strong>练习方式</strong>
+            <span>在 PowerShell 中运行 Python 代码，完成任务后通过雨课堂提交记录</span>
+          </div>
+        </div>
+
+        <section class="exercise" id="p1">
+          <h2>1. 练习</h2>
+
+          <h3 id="p1-1">1.1 打开 PowerShell 与环境确认</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">Windows 下可用以下任一方式打开 PowerShell：</p>
+          <ul>
+            <li>按 <code>Win + X</code>，选择 <strong>Windows PowerShell</strong> 或 <strong>终端</strong>；</li>
+            <li>开始菜单搜索 <code>PowerShell</code> 后回车；</li>
+            <li>在资源管理器地址栏输入 <code>powershell</code> 后回车（会在当前文件夹打开）。</li>
+          </ul>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">先确认 Python 可用：</p>
+          <pre><code class="language-powershell">python --version
+# 若提示找不到命令，可试：
+python3 --version
+py --version</code></pre>
+          <div class="check-point"><strong>检查点：</strong>能打印出 Python 版本号（建议 3.10+）。</div>
+
+          <h3 id="p1-2">1.2 random 是标准库：导入即可</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);"><code>random</code>、<code>string</code>、<code>collections</code>、<code>datetime</code>、<code>time</code> 都属于 Python <strong>标准库</strong>，随 Python 安装自带，<strong>一般无需 pip 安装</strong>。先验证导入：</p>
+          <pre><code class="language-powershell">python -c "import random, string, collections, datetime, time; print('OK', random.random())"</code></pre>
+          <div class="book-callout">
+            若将来需要安装<strong>第三方</strong>包（例如 <code>numpy</code>），可在 PowerShell 中用临时国内源，只影响当前命令：
+            <pre style="margin-top:10px"><code class="language-powershell">python -m pip install 包名 -i https://pypi.tuna.tsinghua.edu.cn/simple</code></pre>
+            <code>-i</code> 不会写入 pip 全局配置。本实验涉及的模块均不需要这一步。
+          </div>
+          <div class="check-point"><strong>检查点：</strong>输出含 <code>OK</code> 和一个 0～1 之间的小数。</div>
+
+          <h3 id="p1-3">1.3 常用随机函数速览</h3>
+          <pre><code class="language-python">import random
+
+print(random.random())          # [0.0, 1.0) 浮点数
+print(random.randint(1, 6))     # 闭区间整数，含 1 和 6
+print(random.randrange(0, 10, 2))  # 从 range 中抽样
+print(random.choice(["红", "黄", "蓝"]))
+print(random.sample(range(1, 50), 6))  # 无放回抽样
+nums = [1, 2, 3, 4, 5]
+random.shuffle(nums)            # 原地打乱
+print(nums)
+
+random.seed(42)                 # 固定种子后结果可复现
+print(random.randint(1, 100))</code></pre>
+          <div class="check-point"><strong>检查点：</strong>能区分 <code>choice</code>（抽 1 个）、<code>sample</code>（抽多个、不重复）与 <code>shuffle</code>（打乱原列表）。</div>
+
+          <h3 id="p1-4">1.4 random + string：随机密码生成器</h3>
+          <pre><code class="language-python">import random
+import string
+
+def gen_password(length=12):
+    alphabet = string.ascii_letters + string.digits + "!@#$%^&*"
+    return "".join(random.choice(alphabet) for _ in range(length))
+
+print(gen_password())
+print(gen_password(16))</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><code>string.ascii_letters</code> 含大小写字母，<code>string.digits</code> 含数字。可按需求增减符号集。</p>
+          <div class="check-point"><strong>检查点：</strong>连续运行两次，密码内容不同；长度与参数一致。</div>
+
+          <h3 id="p1-5">1.5 random + string：验证码生成</h3>
+          <pre><code class="language-python">import random
+import string
+
+def gen_captcha(length=4):
+    # 去掉易混淆字符 0/O、1/l/I
+    alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+    return "".join(random.choices(alphabet, k=length))
+
+for _ in range(5):
+    print(gen_captcha())</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><code>random.choices</code> 允许重复；若要求验证码字符互异，可改用 <code>random.sample(alphabet, length)</code>。</p>
+          <div class="check-point"><strong>检查点：</strong>生成的验证码长度为 4，且只来自给定字符集。</div>
+
+          <h3 id="p1-6">1.6 random + collections：抽奖程序</h3>
+          <pre><code class="language-python">import random
+from collections import Counter
+
+participants = ["张三", "李四", "王五", "赵六", "钱七", "孙八"]
+weights = [1, 1, 2, 1, 3, 1]  # 权重越大，中奖概率越高
+
+winners = random.choices(participants, weights=weights, k=3)
+print("本轮中奖：", winners)
+
+# 模拟 1000 次，看加权效果
+counter = Counter()
+for _ in range(1000):
+    counter[random.choices(participants, weights=weights, k=1)[0]] += 1
+print(counter.most_common())</code></pre>
+          <div class="check-point"><strong>检查点：</strong>理解 <code>weights</code> 会影响中奖频率；<code>Counter</code> 可统计模拟结果。</div>
+
+          <h3 id="p1-7">1.7 random + collections：随机分组</h3>
+          <pre><code class="language-python">import random
+from collections import defaultdict
+
+names = [f"同学{i:02d}" for i in range(1, 13)]
+random.shuffle(names)
+
+group_size = 3
+groups = defaultdict(list)
+for idx, name in enumerate(names):
+    groups[f"第{idx // group_size + 1}组"].append(name)
+
+for g, members in groups.items():
+    print(g, members)</code></pre>
+          <div class="check-point"><strong>检查点：</strong>12 人分成 4 组、每组 3 人；多次运行分组成员会变化。</div>
+
+          <h3 id="p1-8">1.8 random + collections：洗牌发牌</h3>
+          <pre><code class="language-python">import random
+from collections import deque, namedtuple
+
+Card = namedtuple("Card", ["suit", "rank"])
+suits = ["♠", "♥", "♣", "♦"]
+ranks = ["A"] + [str(i) for i in range(2, 11)] + ["J", "Q", "K"]
+
+deck = [Card(s, r) for s in suits for r in ranks]
+random.shuffle(deck)
+
+# 用 deque 发牌：每人 5 张
+hands = {"玩家A": [], "玩家B": [], "玩家C": []}
+q = deque(deck)
+for _ in range(5):
+    for player in hands:
+        hands[player].append(q.popleft())
+
+for player, cards in hands.items():
+    print(player, " ".join(f"{c.suit}{c.rank}" for c in cards))
+print("剩余牌数：", len(q))</code></pre>
+          <div class="check-point"><strong>检查点：</strong>每人 5 张；牌面不重复；剩余牌数为 <code>52 - 15 = 37</code>。</div>
+
+          <h3 id="p1-9">1.9 random + datetime：随机日期生成</h3>
+          <pre><code class="language-python">import random
+from datetime import date, timedelta
+
+def random_date(start: date, end: date) -> date:
+    delta_days = (end - start).days
+    return start + timedelta(days=random.randint(0, delta_days))
+
+start = date(2024, 1, 1)
+end = date(2026, 12, 31)
+for _ in range(5):
+    print(random_date(start, end).isoformat())</code></pre>
+          <div class="check-point"><strong>检查点：</strong>生成的日期都落在起止区间内（含两端）。</div>
+
+          <h3 id="p1-10">1.10 random + time：模拟日志时间戳</h3>
+          <pre><code class="language-python">import random
+import time
+from datetime import datetime
+
+def random_log_ts(start_ts: float, end_ts: float) -> str:
+    ts = random.uniform(start_ts, end_ts)
+    return datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S")
+
+end = time.time()
+start = end - 7 * 24 * 3600  # 过去 7 天
+
+levels = ["INFO", "WARN", "ERROR"]
+for i in range(8):
+    ts = random_log_ts(start, end)
+    level = random.choice(levels)
+    print(f"[{ts}] {level} event_id={random.randint(1000, 9999)}")</code></pre>
+          <div class="check-point"><strong>检查点：</strong>日志时间落在近 7 天内；级别来自给定列表。</div>
+
+          <h3 id="p1-11">1.11 常见问题</h3>
+          <table>
+            <thead><tr><th>现象</th><th>处理</th></tr></thead>
+            <tbody>
+              <tr><td><code>python</code> 命令未识别</td><td>改用 <code>py</code> / <code>python3</code>，或检查安装时是否勾选 Add to PATH</td></tr>
+              <tr><td>每次运行结果都一样</td><td>检查是否固定了 <code>random.seed(...)</code>；演示复现时用种子，正式随机时去掉</td></tr>
+              <tr><td><code>sample</code> 报错</td><td>抽样数量不能大于总体；需要重复元素时用 <code>choices</code></td></tr>
+              <tr><td><code>shuffle</code> 返回 <code>None</code></td><td><code>shuffle</code> 原地修改列表，请直接打印原列表</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="exercise" id="p2">
+          <h2>2. 任务</h2>
+
+          <h3 id="p2-1">2.1 任务 A：密码与验证码</h3>
+          <ol>
+            <li>实现密码生成函数：长度可配置，至少包含字母与数字。</li>
+            <li>实现 6 位验证码；字符集自行设计，并说明是否允许重复。</li>
+            <li>各打印 3 个示例结果。</li>
+          </ol>
+
+          <h3 id="p2-2">2.2 任务 B：抽奖 / 分组 / 发牌</h3>
+          <ol>
+            <li>对不少于 8 人的名单做一次加权抽奖，抽出 2 名中奖者。</li>
+            <li>将 12 人随机分成 3 组，打印分组结果。</li>
+            <li>完成一副扑克的洗牌，并向 4 名玩家各发 5 张牌。</li>
+          </ol>
+
+          <h3 id="p2-3">2.3 任务 C：随机日期与日志时间</h3>
+          <ol>
+            <li>在指定起止日期内生成 10 个随机日期并排序输出。</li>
+            <li>生成 10 条模拟日志（含时间戳、级别、编号）。</li>
+          </ol>
+        </section>
+
+        <section class="exercise" id="p3">
+          <h2>3. 实验结果与作业</h2>
+
+          <h3 id="p3-1">3.1 结果要求</h3>
+          <ul>
+            <li>能独立导入并使用 <code>random</code> 常用函数。</li>
+            <li>完成 string / collections / datetime·time 三组组合练习中的程序。</li>
+            <li>理解 <code>seed</code> 与结果可复现的关系。</li>
+          </ul>
+
+          <h3 id="p3-2">3.2 作业内容</h3>
+          <ol>
+            <li>提交任务 A/B/C 的代码与运行截图。</li>
+            <li>用 5～8 行说明：你在抽奖或发牌里如何保证“不重复”或“可复现”。</li>
+          </ol>
+
+          <h3 id="p3-3">3.3 实验提交</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">按雨课堂要求提交代码文件（或粘贴）与关键运行截图、简短说明。</p>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('pre > code').forEach((code) => {
+        const pre = code.parentElement;
+        if (!pre || pre.querySelector('.copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = '复制';
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            btn.textContent = '已复制';
+            setTimeout(() => { btn.textContent = '复制'; }, 1200);
+          } catch (e) {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            btn.textContent = '请 Ctrl+C';
+            setTimeout(() => { btn.textContent = '复制'; }, 1200);
+          }
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+      const idToLink = new Map();
+      links.forEach((a) => {
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        if (id) idToLink.set(id, a);
+      });
+      const headings = Array.from(document.querySelectorAll('h2[id], h3[id], section[id]'))
+        .filter((h) => idToLink.has(h.id));
+      if (headings.length === 0) return;
+      const clear = () => links.forEach((a) => a.classList.remove('is-active'));
+      const setActive = (id) => { clear(); const a = idToLink.get(id); if (a) a.classList.add('is-active'); };
+      const initial = (location.hash && location.hash.slice(1)) || headings[0].id;
+      setActive(decodeURIComponent(initial));
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top));
+        if (visible.length > 0) setActive(visible[0].target.id);
+      }, { rootMargin: '-15% 0px -75% 0px', threshold: [0, 1] });
+      headings.forEach((h) => obs.observe(h));
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="./split.js"></script>
+</body>
+</html>
