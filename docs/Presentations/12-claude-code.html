@@ -373,7 +373,7 @@
           <div class="k">作用</div><div>把 Claude Code 的请求指向 DeepSeek，按额度计费</div>
           <div class="k">存放位置</div><div>%USERPROFILE%\.claude\settings.json</div>
         </div>
-        <div class="band band-orange">配置示例中的 Token 用占位符表示：sk-********************************</div>
+        <div class="band band-orange">在 settings.json 的 ANTHROPIC_AUTH_TOKEN 中填入自己的 DeepSeek Key</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>03</span></div>
       </section>
 
@@ -398,7 +398,7 @@ claude --version
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
-    "ANTHROPIC_AUTH_TOKEN": "sk-********************************",
+    "ANTHROPIC_AUTH_TOKEN": "sk-替换成你的DeepSeekKey",
     "ANTHROPIC_MODEL": "deepseek-v4-flash",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4-flash",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4-flash",

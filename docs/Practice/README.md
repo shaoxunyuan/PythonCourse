@@ -10,8 +10,6 @@
 - 新增 Practice `sop12-claude-code.html` 与 Presentations `12-claude-code.html`
 - 原实验12–14 后移为 13–15（`sop13-web` / `sop14-api` / `sop15-platform`）
 - 旧 URL 保留跳转，避免书签失效
-- 配置示例中的 API Key 一律马赛克；禁止提交真实 Key
-
 ## 1. 目标摘要
 
 在保持原有 Practice 版式（侧栏目录、练习 / 任务 / 实验结果与作业）的前提下，将实验序列扩展为 **13 次**，并重新划分实验 11–13 的职责：

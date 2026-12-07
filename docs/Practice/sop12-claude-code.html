@@ -68,12 +68,8 @@
           </div>
           <div>
             <strong>练习方式</strong>
-            <span>Windows PowerShell 本地操作；提交截图与验证输出（Key 展示请马赛克）</span>
+            <span>Windows PowerShell 本地操作；提交截图与验证输出</span>
           </div>
-        </div>
-
-        <div class="book-callout" style="margin-top: 14px;">
-          <strong>安全提醒</strong>：API Key 等同于密码。本页配置示例一律<strong>马赛克</strong>展示；作业与截图请提交已打码版本，Key 仅保存在本机私有配置中。
         </div>
 
         <section class="exercise" id="p1">
@@ -127,11 +123,11 @@ if (Test-Path "$env:USERPROFILE\.claude\settings.json") {
   Copy-Item "$env:USERPROFILE\.claude\settings.json" `
     "$env:USERPROFILE\.claude\settings.json.bak-$(Get-Date -Format yyyyMMddHHmmss)"
 }</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">配置示例（<strong>Key 已马赛克</strong>，请换成你自己的）：</p>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">配置示例（请把 Token 换成你自己的 DeepSeek API Key）：</p>
           <pre><code class="language-json">{
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
-    "ANTHROPIC_AUTH_TOKEN": "sk-********************************",
+    "ANTHROPIC_AUTH_TOKEN": "sk-替换成你的DeepSeekKey",
     "ANTHROPIC_MODEL": "deepseek-v4-flash",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4-flash",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4-flash",
@@ -144,7 +140,7 @@ if (Test-Path "$env:USERPROFILE\.claude\settings.json") {
             <strong>字段含义</strong>：
             <ul style="margin: 8px 0 0;">
               <li><code>ANTHROPIC_BASE_URL</code>：把请求打到 DeepSeek 的 Anthropic 兼容地址。</li>
-              <li><code>ANTHROPIC_AUTH_TOKEN</code>：填你的 DeepSeek API Key（展示时务必马赛克）。</li>
+              <li><code>ANTHROPIC_AUTH_TOKEN</code>：填你的 DeepSeek API Key。</li>
               <li><code>ANTHROPIC_MODEL</code> 等：主模型与 Haiku/Sonnet/Opus 位映射；以控制台实际可用模型为准（也可用 <code>deepseek-chat</code> / <code>deepseek-reasoner</code>）。</li>
             </ul>
             同时设置 <code>ANTHROPIC_BASE_URL</code> 与 <code>ANTHROPIC_AUTH_TOKEN</code> 后，即可直接使用 DeepSeek 通道。
@@ -248,7 +244,7 @@ python snake_pygame.py --smoke      # 预期：PYGAME SMOKE OK</code></pre>
               <tr><td>PowerShell 脚本执行策略限制</td><td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td></tr>
               <tr><td>pygame 安装编译失败</td><td>改用 <code>pygame-ce</code>（较新 Python 更常见）</td></tr>
               <tr><td>提示不认识自定义模型名</td><td>多为提示信息，通常仍可正常调用</td></tr>
-              <tr><td>需要展示配置</td><td>截图前先马赛克；若已泄露，到控制台作废并重建 Key</td></tr>
+              <tr><td>Key 异常或失效</td><td>到 DeepSeek 控制台核对、作废并重建 Key</td></tr>
             </tbody>
           </table>
         </section>
@@ -260,7 +256,7 @@ python snake_pygame.py --smoke      # 预期：PYGAME SMOKE OK</code></pre>
           <ol>
             <li>安装 Claude Code，截图 <code>claude --version</code>。</li>
             <li>写好 <code>settings.json</code>（真实 Key 仅保存在本机）。</li>
-            <li>提交一张<strong>已马赛克 Key</strong>的配置截图或文本，以及 <code>claude -p "只回复：OK"</code> 的输出截图。</li>
+            <li>提交一张配置截图或文本，以及 <code>claude -p "只回复：OK"</code> 的输出截图。</li>
           </ol>
 
           <h3 id="p2-2">2.2 任务 B：用完整 Prompt 生成小游戏</h3>
@@ -295,7 +291,7 @@ python snake_pygame.py --smoke      # 预期：PYGAME SMOKE OK</code></pre>
           </ol>
 
           <h3 id="p3-3">3.3 实验提交</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">按雨课堂要求提交：版本截图、已马赛克的配置截图、<code>OK</code> 连通截图、selftest/smoke 输出、简短总结。提交材料中的 Key 均保持打码状态。</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">按雨课堂要求提交：版本截图、配置截图、<code>OK</code> 连通截图、selftest/smoke 输出、简短总结。</p>
         </section>
       </article>
     </main>
