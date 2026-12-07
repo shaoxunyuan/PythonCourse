@@ -442,16 +442,6 @@ python -c "import random, string; print('OK')"
       </section>
 
       <section data-page="03" class="compact">
-        <h2>第三方包时的临时国内源</h2>
-        <p class="small">本主题模块无需安装；若安装其他第三方包，可用：</p>
-        <pre><code class="language-powershell" data-trim>
-python -m pip install 包名 -i https://pypi.tuna.tsinghua.edu.cn/simple
-        </code></pre>
-        <div class="band band-blue"><code>-i</code> 只作用于当前命令，适合课堂临时加速。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>03</span></div>
-      </section>
-
-      <section data-page="04" class="compact">
         <h2>random 常用函数</h2>
         <div class="term-table">
           <div class="k">random()</div><div>[0.0, 1.0) 浮点数</div>
@@ -462,10 +452,10 @@ python -m pip install 包名 -i https://pypi.tuna.tsinghua.edu.cn/simple
           <div class="k">shuffle(x)</div><div>原地打乱列表</div>
           <div class="k">seed(n)</div><div>固定种子，便于复现</div>
         </div>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>04</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>03</span></div>
       </section>
 
-      <section data-page="05" class="compact">
+      <section data-page="04" class="compact">
         <h2>random + string：密码</h2>
         <pre><code class="language-python" data-trim>
 import random, string
@@ -475,10 +465,10 @@ pwd = "".join(random.choice(alphabet) for _ in range(12))
 print(pwd)
         </code></pre>
         <div class="band band-green">字符集决定密码空间；长度决定强度。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>05</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>04</span></div>
       </section>
 
-      <section data-page="06" class="compact">
+      <section data-page="05" class="compact">
         <h2>random + string：验证码</h2>
         <pre><code class="language-python" data-trim>
 import random
@@ -492,10 +482,10 @@ print(code)
           <li><code>sample</code>：字符互异</li>
           <li>可去掉 0/O、1/I 等易混淆字符</li>
         </ul>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>06</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>05</span></div>
       </section>
 
-      <section data-page="07" class="compact">
+      <section data-page="06" class="compact">
         <h2>random + collections：抽奖</h2>
         <pre><code class="language-python" data-trim>
 import random
@@ -506,10 +496,10 @@ weights = [1, 1, 2, 3]
 print(random.choices(names, weights=weights, k=2))
         </code></pre>
         <div class="band band-blue">权重越大，被抽中的相对频率越高；可用 Counter 做模拟统计。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>07</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>06</span></div>
       </section>
 
-      <section data-page="08" class="compact">
+      <section data-page="07" class="compact">
         <h2>随机分组 · 洗牌发牌</h2>
         <ul>
           <li>分组：<code>shuffle</code> 名单后按固定人数切片，或写入 <code>defaultdict(list)</code></li>
@@ -517,10 +507,10 @@ print(random.choices(names, weights=weights, k=2))
           <li><code>namedtuple</code> 可简洁表示牌面（suit, rank）</li>
         </ul>
         <div class="band band-green">洗牌保证顺序随机；发牌过程保持牌不重复。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>08</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>07</span></div>
       </section>
 
-      <section data-page="09" class="compact">
+      <section data-page="08" class="compact">
         <h2>random + datetime / time</h2>
         <pre><code class="language-python" data-trim>
 from datetime import date, timedelta, datetime
@@ -533,18 +523,18 @@ ts = random.uniform(time.time()-7*86400, time.time())
 print(d, datetime.fromtimestamp(ts))
         </code></pre>
         <div class="band band-orange">日期用天数偏移；日志时间戳可用时间戳区间上的均匀抽样。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>09</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>08</span></div>
       </section>
 
-      <section data-page="10">
+      <section data-page="09">
         <h2>要点回顾</h2>
         <ul>
-          <li>标准库导入即可；第三方包才需要 pip 与临时国内源</li>
+          <li>标准库导入即可使用</li>
           <li><code>choice</code> / <code>sample</code> / <code>choices</code> / <code>shuffle</code> 分工明确</li>
           <li>string 提供字符表；collections 便于统计与发牌结构</li>
           <li>datetime / time 支撑随机日期与日志时间模拟</li>
         </ul>
-        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>10</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>09</span></div>
       </section>
     </div>
   </div>
