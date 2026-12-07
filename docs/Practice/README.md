@@ -4,6 +4,14 @@
 仓库：https://github.com/shaoxunyuan/PythonCourse  
 站点：https://shaoxunyuan.github.io/PythonCourse/Practice/
 
+
+## 2026-12-07 更新：插入实验12（Claude Code）
+
+- 新增 Practice `sop12-claude-code.html` 与 Presentations `12-claude-code.html`
+- 原实验12–14 后移为 13–15（`sop13-web` / `sop14-api` / `sop15-platform`）
+- 旧 URL 保留跳转，避免书签失效
+- 配置示例中的 API Key 一律马赛克；禁止提交真实 Key
+
 ## 1. 目标摘要
 
 在保持原有 Practice 版式（侧栏目录、练习 / 任务 / 实验结果与作业）的前提下，将实验序列扩展为 **13 次**，并重新划分实验 11–13 的职责：
@@ -29,10 +37,11 @@
 | 8 | NumPy数组与数值计算 | `sop08-numpy.html` | 保留 |
 | 9 | pandas数据处理与分析 | `sop09-pandas.html` | **保留 URL**；标题改为“处理与分析”（仍为一次实验） |
 | 10 | Matplotlib数据可视化 | `sop10-matplotlib.html` | 保留 |
-| 11 | Python 中文分词与文本词频统计 | `sop11-jieba.html` | **新建** |
-| 12 | Python网络请求与网页解析 | `sop12-web.html` | 原实验11后移 |
-| 13 | Python API与大模型调用 | `sop13-api.html` | 原实验12后移 |
-| 14 | Python综合项目与Streamlit Web应用 | `sop14-platform.html` | 原实验13后移 |
+| 11 | Python 中文分词与文本词频统计 | `sop11-jieba.html` | 保留 |
+| 12 | Claude Code 与 DeepSeek API 实战 | `sop12-claude-code.html` | **2026-12-07 新增** |
+| 13 | Python网络请求与网页解析 | `sop13-web.html` | 原实验12后移 |
+| 14 | Python API与大模型调用 | `sop14-api.html` | 原实验13后移 |
+| 15 | Python综合项目与Streamlit Web应用 | `sop15-platform.html` | 原实验14后移 |
 
 ## 3. 主要变动文件
 
