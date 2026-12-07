@@ -341,7 +341,6 @@
 </head>
 <body>
   <a class="back-link" href="index.html">← 演示列表</a>
-  <a class="lab-link" href="../Practice/sop12-claude-code.html">配套实验 12</a>
   <div class="reveal">
     <div class="slides">
       <section data-page="01">
@@ -350,7 +349,7 @@
         <ul class="goals">
           <li>认识 Claude Code：终端里的 AI 编程助手</li>
           <li>用 DeepSeek API Key 配置并跳过 Anthropic 登录</li>
-          <li>用完整 Prompt 生成可自动验证的小游戏</li>
+          <li>用完整 Prompt 驱动生成可自动验证的小游戏</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>01</span></div>
       </section>
@@ -360,9 +359,9 @@
         <ul>
           <li>Anthropic 的命令行 AI 编程工具（<code>claude</code> 命令）</li>
           <li>可在项目中读文件、写代码、运行命令、修复错误、补充测试</li>
-          <li>本课通过兼容接口连接 DeepSeek，使用自己的 API Key 完成任务</li>
+          <li>可通过 Anthropic 兼容接口连接 DeepSeek，使用自有 API Key 调用模型</li>
         </ul>
-        <div class="band band-blue">重点：工具链配置 + Prompt 驱动开发。</div>
+        <div class="band band-blue">讲解重点：工具链配置与 Prompt 结构设计。</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>02</span></div>
       </section>
 
@@ -371,10 +370,10 @@
         <div class="term-table">
           <div class="k">API Key</div><div>调用云端模型的私密凭证，通常以 sk- 开头</div>
           <div class="k">兼容端点</div><div>https://api.deepseek.com/anthropic</div>
-          <div class="k">本课用途</div><div>接入 DeepSeek，按自己的额度完成课堂调用</div>
-          <div class="k">展示方式</div><div>配置可演示，Key 一律马赛克</div>
+          <div class="k">作用</div><div>把 Claude Code 的请求指向 DeepSeek，按额度计费</div>
+          <div class="k">存放位置</div><div>%USERPROFILE%\.claude\settings.json</div>
         </div>
-        <div class="band band-orange">示例形态：sk-********************************</div>
+        <div class="band band-orange">配置示例中的 Token 用占位符表示：sk-********************************</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>03</span></div>
       </section>
 
@@ -388,13 +387,13 @@ npm install -g @anthropic-ai/claude-code
 where.exe claude
 claude --version
         </code></pre>
-        <div class="band band-green">要求 Node.js 18+；装完重开 PowerShell 刷新 PATH。</div>
+        <div class="band band-green">要求 Node.js 18+；安装后重开 PowerShell 以刷新 PATH。</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>04</span></div>
       </section>
 
       <section data-page="05" class="dense compact">
         <h2>配置：跳过账号认证</h2>
-        <p class="small">写入 <code>%USERPROFILE%\.claude\settings.json</code>（Key 已马赛克）</p>
+        <p class="small">写入 <code>%USERPROFILE%\.claude\settings.json</code></p>
         <pre><code class="language-json" data-trim>
 {
   "env": {
@@ -420,32 +419,32 @@ claude -p "只回复：OK"
         </code></pre>
         <ul>
           <li>预期输出：<code>OK</code></li>
-          <li>外层终端里查不到这些环境变量是正常的（只注入 Claude Code 进程）</li>
-          <li>仍提示登录：检查 BASE_URL + AUTH_TOKEN，必要时 <code>claude logout</code></li>
+          <li>settings 中的 <code>env</code> 只注入 Claude Code 进程，外层终端看不到这些变量</li>
+          <li>若仍进入登录流程：检查 BASE_URL 与 AUTH_TOKEN，必要时执行 <code>claude logout</code></li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>06</span></div>
       </section>
 
       <section data-page="07">
-        <h2>实战：Prompt 驱动小游戏</h2>
+        <h2>示例：Prompt 驱动小游戏</h2>
         <div class="flow">
           <div class="box"><strong>1 环境</strong>检查 Python，安装 pygame / pygame-ce</div>
           <div class="box"><strong>2 实现</strong>单文件 snake_pygame.py + SnakeGame 类</div>
           <div class="box"><strong>3 验证</strong>--selftest 与 --smoke</div>
-          <div class="box"><strong>4 汇报</strong>5–8 行中文说明结果</div>
+          <div class="box"><strong>4 收尾</strong>用简短中文说明安装与验证结果</div>
         </div>
-        <div class="band band-green">完整提示词见 Practice 实验 12 第 1.8 节，课堂直接复制粘贴。</div>
+        <div class="band band-green">完整提示词在讲解中逐步展开；结构按「环境 → 实现 → 验证」组织。</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>07</span></div>
       </section>
 
       <section data-page="08" class="compact">
-        <h2>Prompt 里的硬约束（节选）</h2>
+        <h2>Prompt 里的关键约束（节选）</h2>
         <ul>
-          <li>只允许 pygame / pygame-ce，临时 <code>-i</code> 清华源</li>
-          <li>规则抽到 <code>SnakeGame</code>；pygame 只管绘制与事件</li>
+          <li>依赖限定为 pygame / pygame-ce，安装时可用临时 <code>-i</code> 清华源</li>
+          <li>规则抽到 <code>SnakeGame</code>；pygame 负责绘制与事件</li>
           <li><code>--selftest</code>：无窗口断言，输出 SELFTEST PASSED</li>
           <li><code>--smoke</code>：dummy 视频驱动跑 3 帧，输出 PYGAME SMOKE OK</li>
-          <li>失败后自行修复并重跑，用验证命令确认通过</li>
+          <li>验证失败时由助手自行修复并重跑，直到命令通过</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>08</span></div>
       </section>
@@ -466,15 +465,14 @@ python snake_pygame.py --smoke
       </section>
 
       <section data-page="10">
-        <h2>注意事项</h2>
+        <h2>补充说明</h2>
         <ul>
-          <li>作业截图中的 Key 保持马赛克</li>
           <li>模型名以 DeepSeek 控制台实际可用为准</li>
           <li>较新 Python 可优先使用 pygame-ce</li>
-          <li>网络较慢时：npm 用 npmmirror，pip 用清华源</li>
-          <li>本课重点：工具链配置与 Prompt 驱动开发</li>
+          <li>网络较慢时：npm 可用 npmmirror，pip 可用清华源</li>
+          <li>自定义模型名的提示信息通常仍可正常调用</li>
         </ul>
-        <div class="band band-orange">提交前自查：版本号、OK 连通、两项验证输出、Key 已打码。</div>
+        <div class="band band-orange">核心路径：安装 Claude Code → 配置 DeepSeek → 用结构化 Prompt 驱动开发与验证。</div>
         <div class="slide-footer"><span>Python 高级应用 · 实验 12</span><span>10</span></div>
       </section>
     </div>
