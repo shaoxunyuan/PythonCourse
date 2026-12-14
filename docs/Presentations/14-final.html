@@ -365,7 +365,7 @@
         <p class="subtitle">糖尿病住院病例数据分析与智能报告平台 · 数据分析全流程</p>
         <ul class="goals">
           <li>一份数据完成一个完整分析项目</li>
-          <li>每人一份独立数据切片</li>
+          <li>按学号尾号取个人数据切片</li>
           <li>清洗、统计、可视化与报告</li>
           <li>结果可复现，交付齐全后打包提交</li>
         </ul>
@@ -376,7 +376,7 @@
         <h2>训练定位</h2>
         <ul>
           <li>用 <code>diabetic_data.csv</code> 完成一个完整的分析项目</li>
-          <li>独立完成：读取 → 清洗 → 统计 → 图表 → 报告 全流程</li>
+          <li>覆盖读取 → 清洗 → 统计 → 图表 → 报告全流程</li>
           <li>产出一个可一键运行的 <code>main.py</code> 与 <code>results/</code> 交付文件</li>
         </ul>
         <div class="students">
@@ -436,7 +436,7 @@ print(len(mine))             # 个人切片包含的住院记录数
             <ul>
               <li>再入院率柱状图 <code>fig_rate.png</code>（标题、标签、单位）</li>
               <li>住院天数分布图 <code>fig_dist.png</code></li>
-              <li>函数化：读取、清洗、统计、绘图各自独立</li>
+              <li>函数化：读取、清洗、统计、绘图分别写成函数</li>
               <li><code>try/except</code> 与自定义异常</li>
               <li><code>report.md</code> 四小节</li>
             </ul>
@@ -494,7 +494,7 @@ print(len(mine))             # 个人切片包含的住院记录数
         <h2>要点回顾</h2>
         <ul>
           <li>一份数据一条主线：从单条记录走向完整分析项目</li>
-          <li>个人切片 + 固定种子：结果独立且可复现</li>
+          <li>个人切片 + 固定种子：结果各不相同且可复现</li>
           <li>函数化 + 参数集中：代码质量的核心要求</li>
           <li>交付文件齐全、结果可复现是提交的前提</li>
         </ul>
