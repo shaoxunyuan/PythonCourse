@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>期末综合训练 · Python 高级应用</title>
+  <title>综合训练 · Python 高级应用</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -361,21 +361,21 @@
   <div class="reveal">
     <div class="slides">
       <section data-page="01">
-        <h1>期末综合训练</h1>
+        <h1>综合训练</h1>
         <p class="subtitle">糖尿病住院病例数据分析与智能报告平台 · 数据分析全流程</p>
         <ul class="goals">
-          <li>综合运用实验 1–12 的全部技能</li>
+          <li>一份数据完成一个完整分析项目</li>
           <li>每人一份独立数据切片</li>
-          <li>完成清洗、统计、可视化与报告</li>
-          <li>自检脚本通过后打包提交</li>
+          <li>清洗、统计、可视化与报告</li>
+          <li>结果可复现，交付齐全后打包提交</li>
         </ul>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>01</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>01</span></div>
       </section>
 
       <section data-page="02">
         <h2>训练定位</h2>
         <ul>
-          <li>用课程主线数据 <code>diabetic_data.csv</code> 完成一个完整的分析项目</li>
+          <li>用 <code>diabetic_data.csv</code> 完成一个完整的分析项目</li>
           <li>独立完成：读取 → 清洗 → 统计 → 图表 → 报告 全流程</li>
           <li>产出一个可一键运行的 <code>main.py</code> 与 <code>results/</code> 交付文件</li>
         </ul>
@@ -385,7 +385,7 @@
           <div class="chip">方向 C<strong>用药结构分析</strong></div>
         </div>
         <div class="band band-gray">三个方向使用同一份切片与同一套评分标准；文本词频作为附加能力证明。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>02</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>02</span></div>
       </section>
 
       <section data-page="03">
@@ -402,7 +402,7 @@ mine = [r for r in rows if int(r["patient_nbr"]) % 10 == tail]
 print(len(mine))             # 个人切片包含的住院记录数
         </code></pre>
         <div class="band band-green">全班每人拿到不同的切片，统计数字各不相同。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>03</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>03</span></div>
       </section>
 
       <section data-page="04">
@@ -413,8 +413,8 @@ print(len(mine))             # 个人切片包含的住院记录数
           <div class="k">T3 挑战</div><div>15 分 · NumPy 数值分析、jieba 词频、可复现抽样</div>
           <div class="k">工程规范</div><div>10 分 · 目录结构、运行方式、日志、无写死数值</div>
         </div>
-        <div class="band band-blue">T1 覆盖实验 2/3/5/6/7/9；T2 覆盖实验 4/5/7/10；T3 覆盖实验 8/11/12。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>04</span></div>
+        <div class="band band-blue">任务按难度分档：完成 T1 达到基本要求，T2、T3 逐级提升。</div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>04</span></div>
       </section>
 
       <section data-page="05" class="compact">
@@ -425,7 +425,7 @@ print(len(mine))             # 个人切片包含的住院记录数
           <div class="row"><div class="n">3</div><div>用纯 Python 读 CSV，计算任一数值字段（如 time_in_hospital）的均值</div></div>
           <div class="row"><div class="n">4</div><div>按年龄组统计再入院率，导出 results/stats.csv（含样本量列）</div></div>
         </div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>05</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>05</span></div>
       </section>
 
       <section data-page="06" class="compact">
@@ -450,14 +450,13 @@ print(len(mine))             # 个人切片包含的住院记录数
             </ul>
           </div>
         </div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>06</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>06</span></div>
       </section>
 
       <section data-page="07">
         <h2>交付清单</h2>
         <div class="file-box">学号_python_final.zip
 ├── main.py                 函数化主程序（一键运行）
-├── check_final.py          自检脚本（保持原样）
 ├── results/
 │   ├── stats.csv           分组统计表（含样本量）
 │   ├── fig_rate.png        再入院率柱状图
@@ -466,45 +465,41 @@ print(len(mine))             # 个人切片包含的住院记录数
 │   ├── wordfreq_top20.csv  词频表（T3）
 │   └── report.md           四小节报告</div>
         <div class="band band-gray">数据文件与文本语料留在本机，压缩包只包含上述清单文件。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>07</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>07</span></div>
       </section>
 
       <section data-page="08">
         <h2>评分维度</h2>
         <div class="term-table">
-          <div class="k">功能正确性 40%</div><div>自检脚本通过；统计结果可与输出核对</div>
+          <div class="k">功能正确性 40%</div><div>程序可运行；统计结果可核对</div>
           <div class="k">模块化与代码质量 20%</div><div>函数化、命名清晰、参数集中在文件开头</div>
           <div class="k">数据处理严谨性 20%</div><div>清洗规则明确、切片正确、异常处理到位</div>
           <div class="k">可视化与报告 20%</div><div>图表规范；报告数字与 stats.csv 对应</div>
         </div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>08</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>08</span></div>
       </section>
 
       <section data-page="09" class="compact">
-        <h2>自检与提交</h2>
-        <pre><code class="language-powershell" data-trim>
-python check_final.py
-# 全部通过时输出：ALL CHECKS PASSED —— 可以打包提交
-        </code></pre>
+        <h2>打包与提交</h2>
         <ul>
           <li>压缩包命名：<code>学号_python_final.zip</code></li>
           <li>提交前自查：解压到新目录后按 <code>report.md</code> 的运行方式一条命令能跑通</li>
           <li>报告里的每个数字都能在 <code>stats.csv</code> 里找到</li>
           <li>固定 SEED 连续运行两次，<code>sample_500.csv</code> 完全一致</li>
         </ul>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>09</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>09</span></div>
       </section>
 
       <section data-page="10">
         <h2>要点回顾</h2>
         <ul>
-          <li>一份数据一条主线：从课程实验走向完整分析项目</li>
+          <li>一份数据一条主线：从单条记录走向完整分析项目</li>
           <li>个人切片 + 固定种子：结果独立且可复现</li>
           <li>函数化 + 参数集中：代码质量的核心要求</li>
-          <li><code>check_final.py</code> 全部通过是提交的前提</li>
+          <li>交付文件齐全、结果可复现是提交的前提</li>
         </ul>
         <div class="band band-orange">常见失分点：空白图、写死数值、报告数字与表格对不上、代码含本机绝对路径。</div>
-        <div class="slide-footer"><span>Python 高级应用 · 期末综合训练</span><span>10</span></div>
+        <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>10</span></div>
       </section>
     </div>
   </div>

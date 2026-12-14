@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>期末综合训练：糖尿病住院病例数据分析与智能报告平台</title>
+  <title>综合训练：糖尿病住院病例数据分析与智能报告平台</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./practice.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -27,7 +27,7 @@
             </div>
           </li>
           <li><a class="lv1" href="#p5">5. 交付清单</a></li>
-          <li><a class="lv1" href="#p6">6. 自检与提交</a></li>
+          <li><a class="lv1" href="#p6">6. 提交</a></li>
         </ul>
       </div>
     </aside>
@@ -35,50 +35,48 @@
     <main class="book-main">
       <article class="article">
         <div class="practice-breadcrumb">
-          <a href="./">Practice</a><span class="sep">/</span>期末综合训练
+          <a href="./">Practice</a><span class="sep">/</span>综合训练
         </div>
-        <h1>期末综合训练：糖尿病住院病例数据分析与智能报告平台</h1>
-        <p class="practice-lead">用课程主线数据，独立完成一个从读取、清洗、统计到图表与报告的完整分析项目，综合运用实验 1–12 的全部技能。</p>
+        <h1>综合训练：糖尿病住院病例数据分析与智能报告平台</h1>
+        <p class="practice-lead">独立完成一个从读取、清洗、统计到图表与报告的完整数据分析项目。</p>
 
         <div class="meta-row">
           <div>
-            <strong>本课目标</strong>
+            <strong>项目目标</strong>
             <span>独立完成数据切片、清洗、分组统计、可视化与报告的完整流程</span>
           </div>
           <div>
             <strong>项目阶段</strong>
-            <span>期末综合训练：综合运用实验 1–12 的技能</span>
+            <span>数据分析项目：从数据切片到报告的完整流程</span>
           </div>
           <div>
             <strong>提交方式</strong>
-            <span>打包提交 <code>学号_python_final.zip</code>，自检脚本全部通过</span>
+            <span>打包提交 <code>学号_python_final.zip</code></span>
           </div>
         </div>
 
         <section class="exercise" id="p1">
           <h2>1. 训练概述</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">使用课程数据 <code>diabetic_data.csv</code>，按学号尾号取个人数据切片，完成一个分析项目并交付。</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">使用数据 <code>diabetic_data.csv</code>，按学号尾号取个人数据切片，完成一个分析项目并交付。</p>
           <ul class="tasks">
-            <li><strong>数据</strong>：<code>diabetic_data.csv</code>（101,766 行 × 50 列，字段说明见 <a href="sop00-dataset.html">SOP0：认识课程数据</a>）</li>
+            <li><strong>数据</strong>：<code>diabetic_data.csv</code>（101,766 行 × 50 列，字段说明见 <a href="sop00-dataset.html">SOP0</a>）</li>
             <li><strong>切片</strong>：<code>patient_nbr % 10 == 你的学号尾号</code>（0–9）</li>
             <li><strong>产出</strong>：一个可一键运行的 <code>main.py</code> + <code>results/</code> 下的统计表、图表与报告</li>
-            <li><strong>自检</strong>：提交前运行 <code>check_final.py</code>，全部通过后打包</li>
+            <li><strong>选题</strong>：A 再入院风险初筛 / B 住院时长影响因素 / C 用药结构分析，任选其一</li>
           </ul>
-          <div class="check-point"><strong>检查点：</strong>能说出自己选题的方向（A 再入院风险初筛 / B 住院时长影响因素 / C 用药结构分析）。</div>
         </section>
 
         <section class="exercise" id="p2">
           <h2>2. 下载材料</h2>
           <p style="margin: 0 0 10px; color: var(--ink-light);">下载以下材料，放在同一个工作目录：</p>
           <ul class="tasks">
-            <li>① <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/final_starter.zip">项目启动包 <code>final_starter.zip</code></a>：含 <code>main.py</code> 骨架、<code>check_final.py</code>、报告模板、依赖清单</li>
-            <li>② <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/diabetic_data.csv">课程数据 <code>diabetic_data.csv</code></a>：主数据，放到与 <code>main.py</code> 同一目录</li>
+            <li>① <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/final_starter.zip">项目启动包 <code>final_starter.zip</code></a>：含 <code>main.py</code> 骨架、报告模板、依赖清单</li>
+            <li>② <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/diabetic_data.csv">数据文件 <code>diabetic_data.csv</code></a>：主数据，放到与 <code>main.py</code> 同一目录</li>
             <li>③ <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/三国演义.txt">《三国演义》全文 <code>三国演义.txt</code></a>：做挑战 T3 词频统计时下载</li>
           </ul>
           <p class="table-caption">解压启动包后的目录结构</p>
           <pre><code>final_starter/
 ├── main.py              # 主程序骨架（在此完成你的实现）
-├── check_final.py       # 自检脚本（保持原样）
 ├── report_template.md   # 报告模板（写完后另存为 results/report.md）
 ├── requirements.txt     # 依赖清单
 └── README.txt           # 使用说明</code></pre>
@@ -86,7 +84,6 @@
           <pre><code class="language-powershell">python --version
 pip install -r requirements.txt
 python main.py</code></pre>
-          <div class="check-point"><strong>检查点：</strong>运行 <code>python main.py</code> 能看到任务提示文字。</div>
         </section>
 
         <section class="exercise" id="p3">
@@ -96,7 +93,6 @@ python main.py</code></pre>
 mine = [r for r in rows if int(r["patient_nbr"]) % 10 == tail]
 print(len(mine))             # 个人切片包含的住院记录数</code></pre>
           <div class="book-callout">全班每人拿到不同的切片，统计数字各不相同。随机抽样时固定 <code>SEED = 42</code>，保证两次运行结果完全一致。</div>
-          <div class="check-point"><strong>检查点：</strong>打印出自己切片的记录数（通常在 1 万条上下）。</div>
         </section>
 
         <section class="exercise" id="p4">
@@ -144,7 +140,6 @@ print(len(mine))             # 个人切片包含的住院记录数</code></pre>
               <thead><tr><th>文件</th><th>要求</th></tr></thead>
               <tbody>
                 <tr><td><code>main.py</code></td><td>函数化主程序，一键运行出全部结果（必交）</td></tr>
-                <tr><td><code>check_final.py</code></td><td>自检脚本，保持原样（必交）</td></tr>
                 <tr><td><code>results/stats.csv</code></td><td>分组统计表，含样本量列（必交）</td></tr>
                 <tr><td><code>results/fig_rate.png</code></td><td>再入院率柱状图（必交）</td></tr>
                 <tr><td><code>results/report.md</code></td><td>报告：运行方式 / 数据与清洗 / 主要发现 / 结论（必交）</td></tr>
@@ -158,27 +153,15 @@ print(len(mine))             # 个人切片包含的住院记录数</code></pre>
         </section>
 
         <section class="exercise" id="p6">
-          <h2>6. 自检与提交</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">在项目目录运行自检脚本：</p>
-          <pre><code class="language-powershell">python check_final.py</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">全部通过时的输出结尾：</p>
-          <pre><code>[PASS] main.py 定义了 9 个函数（函数化要求）
-[PASS] stats.csv 共 10 行数据（至少 3 行）
-[PASS] 统计总量 10176 条（来自个人切片）
-[PASS] fig_rate.png 为有效 PNG 图片
-[PASS] 报告含"主要发现"小节
-==============================================
-通过 12/12
-ALL CHECKS PASSED —— 可以打包提交</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">提交前自查：</p>
+          <h2>6. 提交</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">提交前自查：</p>
           <ol class="tasks">
             <li>解压到新目录后，按 <code>report.md</code> 的运行方式一条命令能跑通。</li>
             <li><code>results/</code> 里的文件都是本次运行生成的。</li>
             <li>报告里的每个数字都能在 <code>stats.csv</code> 里找到。</li>
             <li>固定 <code>SEED</code> 连续运行两次，<code>sample_500.csv</code> 完全一致。</li>
-            <li><code>check_final.py</code> 全部通过。</li>
           </ol>
-          <div class="check-point"><strong>检查点：</strong>按课程要求提交 <code>学号_python_final.zip</code>。</div>
+          <div class="book-callout">打包为 <code>学号_python_final.zip</code> 后提交。</div>
         </section>
       </article>
     </main>
