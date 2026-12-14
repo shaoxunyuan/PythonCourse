@@ -27,7 +27,7 @@
             <a class="lv1" href="#p3">3. 综合任务</a>
             <div class="lv2">
               <a href="#p3-1"><span class="n">3.1</span>步骤1：读取与抽样</a>
-              <a href="#p3-2"><span class="n">3.2</span>步骤2：校验与转换</a>
+              <a href="#p3-2"><span class="n">3.2</span>步骤2：基础语法统计</a>
               <a href="#p3-3"><span class="n">3.3</span>步骤3：NumPy 矩阵分析</a>
               <a href="#p3-4"><span class="n">3.4</span>步骤4：pandas 分析</a>
               <a href="#p3-5"><span class="n">3.5</span>步骤5：重复抽样</a>
@@ -70,8 +70,8 @@
           <p style="margin: 0 0 10px; color: var(--ink-light);">本实验使用同一份数据贯穿所有步骤，最终形成一份可复现的病例数据分析报告。</p>
           <ul class="tasks">
             <li>从原始病例表读取数据，用学号作为随机种子抽取个人分析样本。</li>
-            <li>用 Python 基础语法完成质量检查、字段转换与结果文件输出。</li>
-            <li>用 NumPy 完成数值矩阵统计与标准化，用 pandas 完成分组汇总与筛选排序。</li>
+            <li>用 Python 基础语法完成病例分类与计数。</li>
+            <li>用 NumPy 完成矩阵转置、行列运算与方差等数值统计，用 pandas 完成分组汇总与筛选排序。</li>
             <li>用 random 完成重复抽样，观察统计量的波动。</li>
             <li>用 Matplotlib 绘制四张图，并由程序自动生成报告。</li>
           </ul>
@@ -127,7 +127,8 @@
           <h3 id="p3-1">3.1 步骤1：读取原始数据并建立个人分析样本</h3>
           <p style="margin: 0 0 10px; color: var(--ink-light);">使用 <code>csv.DictReader</code> 读取 CSV，得到由字典组成的列表。用变量保存学号（字符串）、抽样数量（整数）、随机种子（整数）。打印原始行数、列数、字段名称及第一条记录的关键字段。</p>
           <ul class="tasks">
-            <li>使用学号的数字部分转换为整数作为随机种子（学号若非纯数字，提取其中数字；没有数字则要求重新输入）。</li>
+            <li>用 <code>while</code> 循环读入学号：学号需为纯数字，输入不合法时提示并重新输入。</li>
+            <li>把学号转换为整数作为随机种子；学号含非数字字符时提取其中数字，没有任何数字则重新输入。</li>
             <li>使用 <code>random.Random(seed).sample(rows, 2000)</code> 无放回抽取 2000 条住院记录。</li>
             <li>如果原始数据不足 2000 条，明确报错，不静默改变样本规模。</li>
             <li>将样本保存为 <code>results/sample.csv</code>，保留上述 10 个字段。</li>
@@ -140,50 +141,77 @@ import random
 with open("diabetic_data.csv", newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
-seed = int("".join(ch for ch in student_id if ch.isdigit()))
+while True:
+    s = input("请输入学号：").strip()
+    digits = "".join(ch for ch in s if ch.isdigit())
+    if digits:
+        break
+    print("学号中没有数字，请重新输入")
+
+seed = int(digits)
 sample = random.Random(seed).sample(rows, 2000)
 print(len(rows), len(rows[0]), list(rows[0].keys()))</code></pre>
+          <p class="table-caption">预期输出示例（数值随学号与样本变化）</p>
+          <pre><code>请输入学号：20230101
+原始记录：101766 行，50 个字段
+抽样数量：2000 条
+已保存：results/sample.csv</code></pre>
           <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>变量、字符串、整数、类型转换、列表、字典、文件读写、random、函数调用。</p>
 
-          <h3 id="p3-2">3.2 步骤2：用 Python 基础语法检查并转换样本</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">遍历抽样列表，使用 <code>for</code>、<code>if/elif/else</code>、逻辑表达式和集合完成校验。</p>
+          <h3 id="p3-2">3.2 步骤2：基于 Python 基础语法的病例信息统计</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">遍历抽样得到的病例列表，使用列表、字典、集合、元组、条件判断和循环完成分类与计数，不使用 pandas 或 NumPy。</p>
           <ul class="tasks">
-            <li><code>encounter_id</code> 和 <code>patient_nbr</code> 非空且不为 <code>?</code>；按 <code>encounter_id</code> 去重，不按 <code>patient_nbr</code> 去重。</li>
-            <li><code>age</code> 必须属于原始十个合法年龄区间 <code>[0-10)</code> 至 <code>[90-100)</code>；<code>gender</code> 仅保留 <code>Male</code> / <code>Female</code>；<code>readmitted</code> 仅允许 <code>&lt;30</code>、<code>&gt;30</code>、<code>NO</code>；<code>diabetesMed</code> 仅允许 <code>Yes</code> / <code>No</code>。</li>
-            <li>四个数值字段必须可转换为整数，其中住院天数为 1 至 14，其余非负。</li>
-            <li>无效记录排除，不将缺失值补成 0；重复记录保留第一条通过校验的记录。</li>
+            <li>用列表保存病例记录；用元组保存年龄区间顺序与住院时长分组边界（1–3 天、4–7 天、8–14 天）。</li>
+            <li>用 <code>for</code> 循环遍历记录，用 <code>if/elif/else</code> 判断所属年龄组与住院时长组，用字典累计各组病例数。</li>
+            <li>用集合保存出现过的 <code>patient_nbr</code>，统计不同患者数。</li>
+            <li>统计 30 天内再入院记录数：<code>readmitted == "&lt;30"</code> 记为 1，其余记为 0；为每条记录写入 <code>readmit_30d</code> 与 <code>stay_group</code> 两个字段。</li>
+            <li>用 <code>sum</code> 与 <code>len</code> 计算平均住院天数、平均用药数量，用 f-string 输出保留两位小数的结果。</li>
+            <li>输出 <code>results/cases.csv</code>（10 个字段加 <code>readmit_30d</code>、<code>stay_group</code>）与 <code>results/basic_stats.json</code>（病例数、不同患者数、各年龄组病例数、各住院时长组病例数、30 天内再入院数与比例、平均住院天数）。</li>
           </ul>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">使用 <code>try/except (ValueError, TypeError)</code> 处理数值转换错误。为每条有效记录增加 <code>readmit_30d</code>（0 或 1）与 <code>stay_group</code>（1–3 天、4–7 天、8–14 天）。</p>
-          <ul class="tasks">
-            <li>使用计数器保存抽样数、排除数、有效数及各排除原因，每条排除记录仅计入首个失败原因。</li>
-            <li>输出 <code>results/cleaned.csv</code> 与 <code>results/quality.json</code>。</li>
-            <li>用列表保存有效记录，用字典累计年龄组病例数，用集合统计不同患者数，用元组保存合法住院时长区间边界。</li>
-            <li>使用 <code>sum</code> 和 <code>len</code> 计算有效病例平均住院天数，用 f-string 输出保留两位小数的结果；没有有效记录时终止并说明原因。</li>
-          </ul>
-          <pre><code class="language-python">try:
-    stay = int(row["time_in_hospital"])
-except (ValueError, TypeError):
-    excluded["数值字段无法转换"] += 1
-    continue
+          <pre><code class="language-python">patients = set()
+age_count, stay_count = {}, {}
 
-row["readmit_30d"] = int(row["readmitted"] == "<30")
-print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>基本类型、算术与比较运算、布尔表达式、组合类型、循环、分支、异常处理、CSV/JSON、格式化输出。</p>
+for row in sample:
+    patients.add(row["patient_nbr"])
+    age_count[row["age"]] = age_count.get(row["age"], 0) + 1
+
+    stay = int(row["time_in_hospital"])
+    row["readmit_30d"] = int(row["readmitted"] == "<30")
+    row["stay_group"] = "1-3" if stay <= 3 else ("4-7" if stay <= 7 else "8-14")
+    stay_count[row["stay_group"]] = stay_count.get(row["stay_group"], 0) + 1
+
+print(f"平均住院天数：{total_stay / len(sample):.2f}")</code></pre>
+          <p class="table-caption">预期输出示例（数值随样本变化）</p>
+          <pre><code>病例数：2000
+不同患者数：1783
+年龄组 [50-60)：214
+住院时长组 8-14 天：356
+30 天内再入院：224 条（11.20%）
+平均住院天数：4.41</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>基本类型、算术与比较运算、布尔表达式、列表/字典/集合/元组、循环、分支、CSV/JSON、格式化输出。</p>
 
           <h3 id="p3-3">3.3 步骤3：使用 NumPy 完成数值矩阵分析</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">从 <code>cleaned.csv</code> 读取有效记录，按固定顺序将住院天数、用药数量、检查次数、既往住院次数转换为 N×4 的数值矩阵。打印 <code>shape</code>、<code>ndim</code>、<code>dtype</code>，展示前 5 行以及第一列；利用切片提取住院天数和用药数量。</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">从 <code>cases.csv</code> 读取病例数据，按固定顺序将住院天数、用药数量、检查次数、既往住院次数转换为 N×4 的数值矩阵。打印 <code>shape</code>、<code>ndim</code>、<code>dtype</code>，展示前 5 行以及第一列。</p>
           <ul class="tasks">
-            <li>分别计算四个变量的均值、中位数、标准差（<code>ddof=0</code>）、最小值、最大值及 25%、75% 分位数。</li>
+            <li>用切片提取住院天数与用药数量两列。</li>
+            <li>用 <code>mat.T</code> 转置矩阵，打印转置前后的形状。</li>
+            <li>按 <code>axis</code> 计算每列总和与每行总和，输出前 5 个行和。</li>
+            <li>分别计算四个变量的均值、中位数、方差（<code>ddof=0</code>）、标准差、最小值、最大值及 25%、75% 分位数。</li>
             <li>使用布尔索引统计住院超过 7 天的病例数。</li>
-            <li>计算住院天数与用药数量的 Pearson 相关系数；若变量无变异或有效记录不足 2 条，报告 <code>NA</code>。</li>
-            <li>对四列进行 Z-score 标准化，零标准差列标记为不可标准化（<code>NA</code>），输出标准化前后均值用于检查。</li>
-            <li>不得对编号、年龄区间或分类标签做数值标准化。</li>
+            <li>计算住院天数与用药数量的 Pearson 相关系数；若变量无变异或病例数不足 2 条，报告 <code>NA</code>。</li>
           </ul>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">输出 <code>results/numeric_summary.csv</code>（每行一个变量）及 <code>results/numpy_summary.json</code>（矩阵维度、长住院病例数、相关系数、标准化检查结果；不可计算值用 JSON <code>null</code>）。</p>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>ndarray、shape、索引切片、axis、向量化运算、布尔索引、统计函数。</p>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">输出 <code>results/numeric_summary.csv</code>（每行一个变量，含均值、中位数、方差、标准差、极值与四分位数）及 <code>results/numpy_summary.json</code>（矩阵形状、转置形状、行和与列和、长住院病例数、方差、相关系数；不可计算值用 JSON <code>null</code>）。</p>
+          <p class="table-caption">预期输出示例（数值随样本变化）</p>
+          <pre><code>矩阵形状：(2000, 4)  转置后：(4, 2000)
+列和：住院 8820  用药 30112  检查 64180  既往 1124
+前 5 个行和：8  23  31  15  12
+住院天数方差：8.94
+超过 7 天的病例数：356
+相关系数：0.31</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>ndarray、shape、索引切片、转置、axis、向量化运算、布尔索引、统计函数。</p>
 
           <h3 id="p3-4">3.4 步骤4：使用 pandas 分析病例数据框</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">读取 <code>cleaned.csv</code> 为 DataFrame，检查 shape、dtypes、缺失值、重复编号，核对与步骤 2 的有效数一致。将年龄区间和住院时长组设置为有序类别或显式排序。</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">读取步骤 2 输出的 <code>cases.csv</code> 为 DataFrame，检查 shape 与 dtypes，核对病例数与步骤 2 的统计结果一致。将年龄区间和住院时长组设置为有序类别或显式排序。</p>
           <ol class="tasks">
             <li>按年龄组统计病例数、平均住院天数、平均用药数量、30 天内再入院病例数和比例。</li>
             <li>按住院时长组统计病例数、平均用药数量及 30 天内再入院比例。</li>
@@ -192,15 +220,22 @@ print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
             <li>使用 <code>groupby</code>、<code>agg</code>、<code>crosstab</code>、布尔筛选及 <code>sort_values</code> 完成，不手工录入统计结果。</li>
           </ol>
           <p style="margin: 16px 0 10px; color: var(--ink-light);">输出 <code>age_summary.csv</code>、<code>stay_summary.csv</code>、<code>medication_crosstab.csv</code>、<code>long_stay_readmitted.csv</code>，均在 <code>results/</code> 下。</p>
-          <div class="book-callout">分组统计表含 <code>n</code>、<code>readmit_30d_n</code> 以及 <code>readmit_30d_pct</code>（0 至 100 的百分数）。无病例组比例为 <code>NA</code>，不设为 0；可省略空组，但须在报告说明。30 天内再入院比例 = 该组 <code>&lt;30</code> 记录数 / 该组有效记录数 × 100%。统计单位为住院记录。</div>
+          <p class="table-caption">预期输出示例（数值随样本变化）</p>
+          <pre><code>年龄组 [50-60)：n=214  平均住院 4.62 天  30 天内再入院 11.68%
+住院时长组 4-7 天：n=612  平均用药 15.30  30 天内再入院 12.42%
+age_summary.csv：10 行   long_stay_readmitted.csv：47 行</code></pre>
+          <div class="book-callout">分组统计表含 <code>n</code>、<code>readmit_30d_n</code> 以及 <code>readmit_30d_pct</code>（0 至 100 的百分数）。无病例组比例为 <code>NA</code>，不设为 0；可省略空组，但须在报告说明。30 天内再入院比例 = 该组 <code>&lt;30</code> 记录数 / 该组病例数 × 100%。统计单位为住院记录。</div>
 
           <h3 id="p3-5">3.5 步骤5：使用 random 开展重复抽样分析</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">在同一份有效数据中，用独立的 <code>random.Random(seed + 1)</code> 对记录索引进行 100 次无放回抽样，每次抽取 100 条记录；有效数不足 100 时终止该步骤并明确提示。</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">在步骤 2 输出的病例数据中，用独立的 <code>random.Random(seed + 1)</code> 对记录索引进行 100 次无放回抽样，每次抽取 100 条记录；病例数不足 100 时终止该步骤并明确提示。</p>
           <ul class="tasks">
             <li>每次计算平均住院天数和 30 天内再入院比例，保存 100 行结果至 <code>results/resampling.csv</code>（<code>iteration</code>、<code>mean_stay</code>、<code>readmit_30d_pct</code>）。</li>
             <li>使用 NumPy 计算 100 次结果的均值、标准差和最小最大值，在报告中与完整个人样本的统计结果比较。</li>
           </ul>
           <div class="book-callout">重复之间允许抽到同一条记录；这只是抽样波动演示，不作为独立患者推断或置信区间。</div>
+          <p class="table-caption">预期输出示例（数值随样本变化）</p>
+          <pre><code>resampling.csv：100 行
+100 次平均住院天数：均值 4.40  标准差 0.21  范围 3.86–4.97</code></pre>
 
           <h3 id="p3-6">3.6 步骤6：使用 Matplotlib 绘制图表</h3>
           <p style="margin: 0 0 10px; color: var(--ink-light);">所有图表由前述数据及统计表生成，设置标题、坐标轴名称、必要单位和适当刻度，保存 PNG（建议 <code>dpi=150</code> 或以上），不依赖手工截图。每张图独立绘制。</p>
@@ -208,17 +243,22 @@ print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
             <table>
               <thead><tr><th>图表</th><th>数据来源</th><th>文件名</th></tr></thead>
               <tbody>
-                <tr><td>住院天数直方图（整数分箱，1 至 14 天）</td><td><code>cleaned.csv</code></td><td><code>fig_stay_hist.png</code></td></tr>
+                <tr><td>住院天数直方图（整数分箱，1 至 14 天）</td><td><code>cases.csv</code></td><td><code>fig_stay_hist.png</code></td></tr>
                 <tr><td>年龄组 30 天内再入院比例柱状图</td><td><code>age_summary.csv</code></td><td><code>fig_age_readmit.png</code></td></tr>
-                <tr><td>用药数量与住院天数散点图（透明度降低重叠）</td><td><code>cleaned.csv</code></td><td><code>fig_med_stay.png</code></td></tr>
+                <tr><td>用药数量与住院天数散点图（透明度降低重叠）</td><td><code>cases.csv</code></td><td><code>fig_med_stay.png</code></td></tr>
                 <tr><td>100 次抽样平均住院天数折线图（可加完整样本均值参考线）</td><td><code>resampling.csv</code></td><td><code>fig_sampling.png</code></td></tr>
               </tbody>
             </table>
           </div>
           <div class="book-callout">年龄组图纵轴明确为百分比，年龄按自然顺序排列。可使用英文图题避免中文字体缺失。调用 <code>savefig</code> 后关闭图形。不得使用 seaborn 替代 Matplotlib 基本绘图练习。</div>
+          <p class="table-caption">预期输出示例</p>
+          <pre><code>fig_stay_hist.png   已保存
+fig_age_readmit.png 已保存
+fig_med_stay.png    已保存
+fig_sampling.png    已保存</code></pre>
 
           <h3 id="p3-7">3.7 步骤7：自动生成综合报告并整合程序</h3>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">将读取、抽样、校验、NumPy 统计、pandas 分析、重复抽样、绘图、报告写入组织为函数，由 <code>main()</code> 按顺序调用。</p>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">将读取、抽样、基础统计、NumPy 统计、pandas 分析、重复抽样、绘图、报告写入组织为函数，由 <code>main()</code> 按顺序调用。</p>
           <ul class="tasks">
             <li>使用 <code>if __name__ == '__main__':</code> 作为入口。</li>
             <li>路径集中定义，使用相对路径或基于脚本目录定位文件。</li>
@@ -226,14 +266,17 @@ print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
           </ul>
           <p style="margin: 16px 0 10px; color: var(--ink-light);">使用 f-string 和文件写入自动生成 <code>results/report.md</code>，必须包含：</p>
           <ul class="tasks">
-            <li>数据来源、学号、随机种子、抽样量、有效记录数、排除原因及不同患者数。</li>
+            <li>数据来源、学号、随机种子、抽样量、病例数及不同患者数。</li>
             <li>平均住院天数、平均用药数量、总体 30 天内再入院比例及分母。</li>
-            <li>年龄分组和住院时长分组的主要发现（附病例数及比例）。</li>
-            <li>NumPy 相关系数及其描述性解释。</li>
+            <li>基础统计得到的年龄组与住院时长组病例数，以及两类分组的 30 天内再入院数与比例。</li>
+            <li>NumPy 的矩阵形状、转置形状、行和与列和示例、方差，以及相关系数及其描述性解释。</li>
             <li>100 次随机抽样波动及与完整样本的比较。</li>
             <li>四张图的相对路径引用及说明。</li>
-            <li>分析局限：同一患者可能多次住院、随机子样本不代表全部医院或人群、相关性不等于因果、缺失排除可能引入偏差。</li>
+            <li>分析局限：同一患者可能多次住院、随机子样本不代表全部医院或人群、相关性不等于因果、按区间统计的年龄不能代表精确年龄分布。</li>
           </ul>
+          <p class="table-caption">预期输出示例（数值随样本变化）</p>
+          <pre><code>results/report.md 已生成（7 段：数据概况 / 总体指标 / 分组计数 / NumPy 结果 / 抽样波动 / 图表 / 局限）
+报告中所有数字与 results/ 下的 CSV、JSON 一致</code></pre>
           <div class="book-callout">报告数字必须由代码计算，禁止预填固定结果。学生可以补充自己的解释，但自动生成的报告应能独立阅读。无需调用大模型。</div>
         </section>
 
@@ -244,8 +287,8 @@ print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
 ├── main.py
 └── results/
     ├── sample.csv
-    ├── cleaned.csv
-    ├── quality.json
+    ├── cases.csv
+    ├── basic_stats.json
     ├── numeric_summary.csv
     ├── numpy_summary.json
     ├── age_summary.csv
@@ -269,8 +312,8 @@ print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
               <thead><tr><th>评分项</th><th>分值</th><th>核心验收要求</th></tr></thead>
               <tbody>
                 <tr><td>原始读取与个人随机抽样</td><td>10</td><td>CSV 读取、固定种子、2000 条无放回抽样</td></tr>
-                <tr><td>Python 基础处理</td><td>20</td><td>类型、组合类型、循环、分支、校验及文件输出</td></tr>
-                <tr><td>NumPy 数值计算</td><td>15</td><td>矩阵、切片、统计、标准化与相关性</td></tr>
+                <tr><td>Python 基础统计</td><td>20</td><td>列表、字典、集合、元组、分支循环与分类计数</td></tr>
+                <tr><td>NumPy 数值计算</td><td>15</td><td>矩阵、转置、切片、行列运算、方差与相关性</td></tr>
                 <tr><td>pandas 数据分析</td><td>20</td><td>分组汇总、交叉表、筛选排序、比例口径</td></tr>
                 <tr><td>random 重复抽样</td><td>10</td><td>100 次抽样及波动分析</td></tr>
                 <tr><td>Matplotlib 可视化</td><td>15</td><td>四图准确、可读、自动保存</td></tr>
@@ -284,8 +327,7 @@ print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
         <section class="exercise" id="p6">
           <h2>6. 提交前自查</h2>
           <ol class="tasks">
-            <li>抽样数 = 有效数 + 排除数。</li>
-            <li>年龄组和住院时长组病例数分别合计为有效数。</li>
+            <li>抽样数 = 各年龄组病例数之和 = 各住院时长组病例数之和。</li>
             <li>两类分组的 30 天内再入院数分别合计为总体事件数。</li>
             <li>所有比例在 0 至 100 之间或 <code>NA</code>。</li>
             <li>NumPy 均值与纯 Python 均值一致（容许浮点误差）。</li>

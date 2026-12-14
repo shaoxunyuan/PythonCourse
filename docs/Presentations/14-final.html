@@ -365,7 +365,7 @@
         <p class="subtitle">一份数据贯穿七步 · 从原始病例表到自动生成的报告</p>
         <ul class="goals">
           <li>读取数据并用学号抽取个人样本</li>
-          <li>基础校验、NumPy 数值分析、pandas 分组汇总</li>
+          <li>基础统计、NumPy 数值分析、pandas 分组汇总</li>
           <li>重复抽样、四张图、自动生成报告</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>01</span></div>
@@ -393,8 +393,8 @@
         <h2>七个步骤</h2>
         <div class="flow-list">
           <div class="row"><div class="n">1</div><div>读取原始数据，用学号作为种子抽样 2000 条</div></div>
-          <div class="row"><div class="n">2</div><div>基础语法校验与转换，输出 cleaned.csv / quality.json</div></div>
-          <div class="row"><div class="n">3</div><div>NumPy 数值矩阵：统计量、相关系数、标准化</div></div>
+          <div class="row"><div class="n">2</div><div>基础语法分类计数，输出 cases.csv / basic_stats.json</div></div>
+          <div class="row"><div class="n">3</div><div>NumPy 数值矩阵：转置、行列运算、方差、相关系数</div></div>
           <div class="row"><div class="n">4</div><div>pandas：分组汇总、交叉表、筛选排序</div></div>
           <div class="row"><div class="n">5</div><div>random 重复抽样 100 次，观察波动</div></div>
           <div class="row"><div class="n">6</div><div>Matplotlib 绘制四张图</div></div>
@@ -417,6 +417,7 @@ sample = random.Random(seed).sample(rows, 2000)
         </code></pre>
         <ul>
           <li>打印原始行数、列数、字段名与第一条记录</li>
+          <li>while 循环读入学号，非纯数字时提示重新输入</li>
           <li>数据不足 2000 条时明确报错，不改变样本规模</li>
           <li>同一学号 + 同一原始文件 → 同一样本</li>
           <li>样本存为 <code>results/sample.csv</code>，保留 10 个字段</li>
@@ -425,16 +426,15 @@ sample = random.Random(seed).sample(rows, 2000)
       </section>
 
       <section data-page="05" class="compact">
-        <h2>步骤2 · 校验与字段转换</h2>
+        <h2>步骤2 · 基础语法分类计数</h2>
         <div class="two-col">
           <div>
-            <div class="col-head blue">校验规则</div>
+            <div class="col-head blue">分类与计数</div>
             <ul>
-              <li>编号非空且不为 <code>?</code>；按 encounter_id 去重</li>
-              <li>age 属于十个合法区间，gender 仅 Male/Female</li>
-              <li>readmitted 仅 &lt;30 / &gt;30 / NO</li>
-              <li>住院天数 1–14，其余数值非负</li>
-              <li>无效记录排除，缺失值不补 0</li>
+              <li>列表保存病例，元组保存年龄与住院时长分组顺序</li>
+              <li>if/elif/else 判断所属年龄组、住院时长组</li>
+              <li>字典累计各组病例数</li>
+              <li>集合统计不同患者数</li>
             </ul>
           </div>
           <div>
@@ -442,9 +442,8 @@ sample = random.Random(seed).sample(rows, 2000)
             <ul>
               <li><code>readmit_30d</code>：0 或 1</li>
               <li><code>stay_group</code>：1–3、4–7、8–14 天</li>
-              <li>计数器记录各排除原因（只计首个原因）</li>
-              <li><code>cleaned.csv</code>、<code>quality.json</code></li>
-              <li>无有效记录时终止并说明</li>
+              <li>sum / len 计算平均值，f-string 保留两位小数</li>
+              <li><code>cases.csv</code>、<code>basic_stats.json</code></li>
             </ul>
           </div>
         </div>
@@ -462,10 +461,10 @@ print(mat[:5], mat[:, 0])
 corr = np.corrcoef(mat[:, 0], mat[:, 1])[0, 1]
         </code></pre>
         <ul>
-          <li>四个变量各算均值、中位数、标准差（ddof=0）、极值与四分位数</li>
+          <li>四个变量各算均值、中位数、方差（ddof=0）、标准差、极值与四分位数</li>
+          <li><code>mat.T</code> 转置，按 axis 求列和与行和</li>
           <li>布尔索引统计住院超过 7 天的病例数</li>
-          <li>零标准差列、样本不足 2 条时标为 NA</li>
-          <li>标准化前后均值对照，编号与分类标签不做标准化</li>
+          <li>零变异、样本不足 2 条时相关系数标为 NA</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>06</span></div>
       </section>
@@ -484,7 +483,7 @@ g = df.groupby("age", observed=True).agg(
     readmit_30d_n=("readmit_30d", "sum"))
 g["readmit_30d_pct"] = g["readmit_30d_n"] / g["n"] * 100
         </code></pre>
-        <div class="band band-orange">比例分母是该组有效记录数；无病例组写 NA，不写 0。</div>
+        <div class="band band-orange">比例分母是该组病例数；无病例组写 NA，不写 0。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>07</span></div>
       </section>
 
@@ -520,7 +519,7 @@ g["readmit_30d_pct"] = g["readmit_30d_n"] / g["n"] * 100
 ├── diabetic_data.csv     原始文件，不提交
 ├── main.py
 └── results/
-    ├── sample.csv  cleaned.csv  quality.json
+    ├── sample.csv  cases.csv  basic_stats.json
     ├── numeric_summary.csv  numpy_summary.json
     ├── age_summary.csv  stay_summary.csv
     ├── medication_crosstab.csv  long_stay_readmitted.csv
@@ -528,21 +527,21 @@ g["readmit_30d_pct"] = g["readmit_30d_n"] / g["n"] * 100
     ├── fig_stay_hist.png  fig_age_readmit.png
     ├── fig_med_stay.png   fig_sampling.png
     └── report.md</div>
-        <div class="band band-gray">读取、抽样、校验、统计、绘图、报告各写成函数，main() 依次调用，路径集中定义。</div>
+        <div class="band band-gray">读取、抽样、基础统计、NumPy、pandas、抽样、绘图、报告各写成函数，main() 依次调用，路径集中定义。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>09</span></div>
       </section>
 
       <section data-page="10" class="compact">
         <h2>评分与自查</h2>
         <div class="term-table">
-          <div class="k">抽取与校验 30</div><div>读取、固定种子抽样 2000 条；校验、转换与文件输出</div>
-          <div class="k">NumPy 15</div><div>矩阵、切片、统计、标准化、相关性</div>
+          <div class="k">抽取与基础统计 30</div><div>固定种子抽样 2000 条；分类计数与结果文件输出</div>
+          <div class="k">NumPy 15</div><div>矩阵、转置、行列运算、方差、相关性</div>
           <div class="k">pandas 20</div><div>分组汇总、交叉表、筛选排序、比例口径</div>
           <div class="k">随机 10</div><div>100 次重复抽样与波动分析</div>
           <div class="k">图表 15</div><div>四图准确、可读、自动保存</div>
           <div class="k">整合与报告 10</div><div>一键运行、函数化、报告与数据一致</div>
         </div>
-        <div class="band band-orange">自查：抽样数 = 有效数 + 排除数；分组计数合计为有效数；比例在 0–100 或 NA；无硬编码。</div>
+        <div class="band band-orange">自查：抽样数 = 各年龄组病例数之和 = 各住院时长组之和；比例在 0–100 或 NA；无硬编码。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>10</span></div>
       </section>
     </div>
