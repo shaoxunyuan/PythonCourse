@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>综合训练：糖尿病住院病例数据分析与智能报告平台</title>
+  <title>综合训练：糖尿病住院病例数据综合分析</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./practice.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -14,20 +14,30 @@
       <div class="toc-scroll">
         <div class="toc__title">目录</div>
         <ul class="book-nav toc">
-          <li><a class="lv1" href="#p1">1. 训练概述</a></li>
-          <li><a class="lv1" href="#p2">2. 下载材料</a></li>
-          <li><a class="lv1" href="#p3">3. 数据切片</a></li>
+          <li><a class="lv1" href="#p1">1. 实验目标</a></li>
           <li>
-            <a class="lv1" href="#p4">4. 任务要求</a>
+            <a class="lv1" href="#p2">2. 实验准备</a>
             <div class="lv2">
-              <a href="#p4-1"><span class="n">4.1</span>必做 T1（40 分）</a>
-              <a href="#p4-2"><span class="n">4.2</span>进阶 T2（35 分）</a>
-              <a href="#p4-3"><span class="n">4.3</span>挑战 T3（15 分）</a>
-              <a href="#p4-4"><span class="n">4.4</span>工程规范（10 分）</a>
+              <a href="#p2-1"><span class="n">2.1</span>下载数据</a>
+              <a href="#p2-2"><span class="n">2.2</span>安装依赖与建立目录</a>
+              <a href="#p2-3"><span class="n">2.3</span>使用的字段</a>
             </div>
           </li>
-          <li><a class="lv1" href="#p5">5. 交付内容</a></li>
-          <li><a class="lv1" href="#p6">6. 提交</a></li>
+          <li>
+            <a class="lv1" href="#p3">3. 综合任务</a>
+            <div class="lv2">
+              <a href="#p3-1"><span class="n">3.1</span>步骤1：读取与抽样</a>
+              <a href="#p3-2"><span class="n">3.2</span>步骤2：校验与转换</a>
+              <a href="#p3-3"><span class="n">3.3</span>步骤3：NumPy 矩阵分析</a>
+              <a href="#p3-4"><span class="n">3.4</span>步骤4：pandas 分析</a>
+              <a href="#p3-5"><span class="n">3.5</span>步骤5：重复抽样</a>
+              <a href="#p3-6"><span class="n">3.6</span>步骤6：Matplotlib 绘图</a>
+              <a href="#p3-7"><span class="n">3.7</span>步骤7：整合与报告</a>
+            </div>
+          </li>
+          <li><a class="lv1" href="#p4">4. 最终成果</a></li>
+          <li><a class="lv1" href="#p5">5. 提交与评分</a></li>
+          <li><a class="lv1" href="#p6">6. 提交前自查</a></li>
         </ul>
       </div>
     </aside>
@@ -37,126 +47,252 @@
         <div class="practice-breadcrumb">
           <a href="./">Practice</a><span class="sep">/</span>综合训练
         </div>
-        <h1>综合训练：糖尿病住院病例数据分析与智能报告平台</h1>
-        <p class="practice-lead">完成一个从读取、清洗、统计到图表与报告的完整数据分析项目。</p>
+        <h1>综合训练：糖尿病住院病例数据综合分析</h1>
+        <p class="practice-lead">医院希望了解糖尿病住院病例的年龄构成、住院时长、用药数量及 30 天内再入院情况。请编写一个 Python 程序，从原始病例表读取数据，完成随机抽样、质量检查、统计分析、图表绘制和报告生成。</p>
 
         <div class="meta-row">
           <div>
-            <strong>项目目标</strong>
-            <span>完成数据切片、清洗、分组统计、可视化与报告的完整流程</span>
+            <strong>实验目标</strong>
+            <span>一份数据贯穿七个步骤，形成可复现的病例数据分析报告</span>
           </div>
           <div>
-            <strong>项目阶段</strong>
-            <span>数据分析项目：从数据切片到报告的完整流程</span>
+            <strong>技术范围</strong>
+            <span>Python 基础语法、文件读写、random、NumPy、pandas、Matplotlib</span>
           </div>
           <div>
             <strong>提交方式</strong>
-            <span>提交程序、结果文件与报告</span>
+            <span>提交程序与结果文件</span>
           </div>
         </div>
 
         <section class="exercise" id="p1">
-          <h2>1. 训练概述</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">使用数据 <code>diabetic_data.csv</code>，按学号尾号取个人数据切片，完成一个分析项目并交付。</p>
+          <h2>1. 实验目标</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">本实验使用同一份数据贯穿所有步骤，最终形成一份可复现的病例数据分析报告。</p>
           <ul class="tasks">
-            <li><strong>数据</strong>：<code>diabetic_data.csv</code>（101,766 行 × 50 列，字段说明见 <a href="sop00-dataset.html">SOP0</a>）</li>
-            <li><strong>切片</strong>：<code>patient_nbr % 10 == 你的学号尾号</code>（0–9）</li>
-            <li><strong>产出</strong>：一个可一键运行的 <code>main.py</code> + <code>results/</code> 下的统计表、图表与报告</li>
-            <li><strong>选题</strong>：A 再入院风险初筛 / B 住院时长影响因素 / C 用药结构分析，任选其一</li>
+            <li>从原始病例表读取数据，用学号作为随机种子抽取个人分析样本。</li>
+            <li>用 Python 基础语法完成质量检查、字段转换与结果文件输出。</li>
+            <li>用 NumPy 完成数值矩阵统计与标准化，用 pandas 完成分组汇总与筛选排序。</li>
+            <li>用 random 完成重复抽样，观察统计量的波动。</li>
+            <li>用 Matplotlib 绘制四张图，并由程序自动生成报告。</li>
           </ul>
+          <div class="book-callout"><strong>实验目的：</strong>综合运用 Python 语法、基本数据类型、组合数据类型、控制结构、函数、文件读写和格式化，以及 random、NumPy、pandas、Matplotlib。</div>
         </section>
 
         <section class="exercise" id="p2">
-          <h2>2. 下载材料</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">下载以下材料，放在同一个工作目录：</p>
+          <h2>2. 实验准备</h2>
+
+          <h3 id="p2-1">2.1 下载数据</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">下载数据文件：</p>
           <ul class="tasks">
-            <li>① <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/final_starter.zip">项目启动包 <code>final_starter.zip</code></a>：含 <code>main.py</code> 骨架、报告模板、依赖清单</li>
-            <li>② <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/diabetic_data.csv">数据文件 <code>diabetic_data.csv</code></a>：主数据，放到与 <code>main.py</code> 同一目录</li>
-            <li>③ <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/三国演义.txt">《三国演义》全文 <code>三国演义.txt</code></a>：做挑战 T3 词频统计时下载</li>
+            <li><a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/diabetic_data.csv"><code>diabetic_data.csv</code></a>：原始数据，101,766 条住院记录、50 个字段</li>
+            <li>字段含义与编码说明见 <a href="sop00-dataset.html">SOP0：认识课程数据</a></li>
           </ul>
-          <p class="table-caption">解压启动包后的目录结构</p>
-          <pre><code>final_starter/
-├── main.py              # 主程序骨架（在此完成你的实现）
-├── report_template.md   # 报告模板（写完后另存为 results/report.md）
-├── requirements.txt     # 依赖清单
-└── README.txt           # 使用说明</code></pre>
-          <p style="margin: 16px 0 10px; color: var(--ink-light);">确认 Python 环境可用，并安装依赖：</p>
-          <pre><code class="language-powershell">python --version
-pip install -r requirements.txt
-python main.py</code></pre>
-        </section>
+          <div class="book-callout">每行代表一次住院记录，而不是一个独立患者；同一 <code>patient_nbr</code> 可能对应多次住院。数据用于教学性描述统计，不用于临床诊断或预测。</div>
 
-        <section class="exercise" id="p3">
-          <h2>3. 数据切片</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">每位同学使用数据的一个子集：<code>patient_nbr</code> 除以 10 的余数等于你的学号尾号（学号最后一位，0–9）。</p>
-          <pre><code class="language-python">tail = 3                     # 改成你的学号尾号
-mine = [r for r in rows if int(r["patient_nbr"]) % 10 == tail]
-print(len(mine))             # 个人切片包含的住院记录数</code></pre>
-          <div class="book-callout">全班每人拿到不同的切片，统计数字各不相同。</div>
-        </section>
+          <h3 id="p2-2">2.2 安装依赖与建立目录</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">安装本实验需要的第三方库：</p>
+          <pre><code class="language-powershell">python -m pip install numpy pandas matplotlib</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">建立工作目录，将原始数据与自己编写的 <code>main.py</code> 放在同一目录，所有输出保存到 <code>results/</code>。</p>
+          <pre><code>project/
+├── diabetic_data.csv
+├── main.py
+└── results/</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><code>random</code>、<code>csv</code>、<code>json</code>、<code>pathlib</code> 属于 Python 标准库，无需另行安装。</p>
 
-        <section class="exercise" id="p4">
-          <h2>4. 任务要求</h2>
-
-          <h3 id="p4-1">4.1 必做 T1（40 分）</h3>
-          <ol>
-            <li>读取数据并完成基本体检：行数、列数、字段类型。</li>
-            <li>数据清洗：把 <code>"?"</code> 转为空值；处理关键字段（<code>gender</code>、<code>age</code>、<code>readmitted</code>）缺失的行。</li>
-            <li>用纯 Python 读 CSV，计算任一数值字段（如 <code>time_in_hospital</code>）的均值。</li>
-            <li>按年龄组统计再入院率，导出 <code>results/stats.csv</code>（含样本量列）。</li>
-          </ol>
-
-          <h3 id="p4-2">4.2 进阶 T2（35 分）</h3>
-          <ol>
-            <li>绘制各年龄组再入院率柱状图 <code>results/fig_rate.png</code>：标题、坐标轴标签、单位齐全。</li>
-            <li>绘制住院天数分布图 <code>results/fig_dist.png</code>（直方图或箱线图）。</li>
-            <li>程序函数化：读取、清洗、统计、绘图分别写成函数；参数集中在文件开头的参数集中区。</li>
-            <li>对文件缺失、字段异常等情况使用 <code>try/except</code> 处理，并自定义至少一个异常类。</li>
-            <li>撰写 <code>results/report.md</code>：运行方式、数据与清洗、主要发现、结论四小节。</li>
-          </ol>
-
-          <h3 id="p4-3">4.3 挑战 T3（15 分）</h3>
-          <ol>
-            <li>NumPy：计算 <code>num_medications</code> 与 <code>time_in_hospital</code> 的相关系数、住院天数的四分位数、标准化前后的均值对比，结果写入报告。</li>
-            <li>jieba：统计《三国演义》指定回目的词频 Top20，导出 <code>results/wordfreq_top20.csv</code>（词、频次两列）。</li>
-          </ol>
-
-          <h3 id="p4-4">4.4 工程规范（10 分）</h3>
-          <ul>
-            <li><code>results/</code> 目录结构清晰，只保留交付文件。</li>
-            <li><code>report.md</code> 开头写清一条命令能跑通的运行方式。</li>
-            <li>运行过程有 <code>print</code> 日志提示当前步骤。</li>
-            <li>统计数字来自程序计算，报告中引用的数字与 <code>stats.csv</code> 一致。</li>
-            <li>代码中路径与参数集中在文件开头，无本机绝对路径。</li>
-          </ul>
-        </section>
-
-        <section class="exercise" id="p5">
-          <h2>5. 交付内容</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">围绕任务要求，产出的结果应包含以下内容：</p>
+          <h3 id="p2-3">2.3 使用的字段</h3>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>内容</th><th>要求</th></tr></thead>
+              <thead><tr><th>字段</th><th>含义</th><th>类型</th></tr></thead>
               <tbody>
-                <tr><td>主程序</td><td>函数化，一键运行出全部结果（必做）</td></tr>
-                <tr><td>分组统计表</td><td>含样本量列（T1 必做）</td></tr>
-                <tr><td>再入院率柱状图</td><td>标题、坐标轴标签、单位齐全（T1 必做）</td></tr>
-                <tr><td>分析报告</td><td>运行方式 / 数据与清洗 / 主要发现 / 结论（必做）</td></tr>
-                <tr><td>住院天数分布图</td><td>完成 T2 后产出</td></tr>
-                <tr><td>词频表</td><td>完成 T3 后产出</td></tr>
+                <tr><td><code>encounter_id</code></td><td>住院记录编号</td><td>字符串标识符</td></tr>
+                <tr><td><code>patient_nbr</code></td><td>患者编号</td><td>字符串标识符</td></tr>
+                <tr><td><code>age</code></td><td>年龄区间，例如 <code>[50-60)</code></td><td>字符串</td></tr>
+                <tr><td><code>gender</code></td><td>性别</td><td>字符串</td></tr>
+                <tr><td><code>time_in_hospital</code></td><td>住院天数</td><td>整数</td></tr>
+                <tr><td><code>num_medications</code></td><td>用药数量</td><td>整数</td></tr>
+                <tr><td><code>num_lab_procedures</code></td><td>实验室检查次数</td><td>整数</td></tr>
+                <tr><td><code>number_inpatient</code></td><td>此次住院前一年住院次数</td><td>整数</td></tr>
+                <tr><td><code>diabetesMed</code></td><td>是否使用糖尿病相关药物</td><td>字符串</td></tr>
+                <tr><td><code>readmitted</code></td><td>再入院类别：<code>&lt;30</code>、<code>&gt;30</code>、<code>NO</code></td><td>字符串</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="book-callout">结果文件集中放在同一个目录下，命名清晰、与报告中的说明一致；数据文件与文本语料留在本机，无需一并提交。</div>
+          <div class="book-callout">年龄为区间，不是精确年龄；<code>readmitted</code> 的 <code>&lt;30</code> 为 30 天内再入院类别，<code>&gt;30</code> 和 <code>NO</code> 为其余类别。原始标签直接保留，不自行推断具体再入院日期。</div>
+        </section>
+
+        <section class="exercise" id="p3">
+          <h2>3. 综合任务</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">完成以下七个连续步骤，不另选题。每一步的结果供后续步骤使用。示例代码只用于说明关键语法，不是完整答案。</p>
+
+          <h3 id="p3-1">3.1 步骤1：读取原始数据并建立个人分析样本</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">使用 <code>csv.DictReader</code> 读取 CSV，得到由字典组成的列表。用变量保存学号（字符串）、抽样数量（整数）、随机种子（整数）。打印原始行数、列数、字段名称及第一条记录的关键字段。</p>
+          <ul class="tasks">
+            <li>使用学号的数字部分转换为整数作为随机种子（学号若非纯数字，提取其中数字；没有数字则要求重新输入）。</li>
+            <li>使用 <code>random.Random(seed).sample(rows, 2000)</code> 无放回抽取 2000 条住院记录。</li>
+            <li>如果原始数据不足 2000 条，明确报错，不静默改变样本规模。</li>
+            <li>将样本保存为 <code>results/sample.csv</code>，保留上述 10 个字段。</li>
+            <li>原始记录顺序和学号相同时，应得到相同样本；不同学号不保证样本互斥。</li>
+            <li>禁止用随机数替换真实病例字段。</li>
+          </ul>
+          <pre><code class="language-python">import csv
+import random
+
+with open("diabetic_data.csv", newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+seed = int("".join(ch for ch in student_id if ch.isdigit()))
+sample = random.Random(seed).sample(rows, 2000)
+print(len(rows), len(rows[0]), list(rows[0].keys()))</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>变量、字符串、整数、类型转换、列表、字典、文件读写、random、函数调用。</p>
+
+          <h3 id="p3-2">3.2 步骤2：用 Python 基础语法检查并转换样本</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">遍历抽样列表，使用 <code>for</code>、<code>if/elif/else</code>、逻辑表达式和集合完成校验。</p>
+          <ul class="tasks">
+            <li><code>encounter_id</code> 和 <code>patient_nbr</code> 非空且不为 <code>?</code>；按 <code>encounter_id</code> 去重，不按 <code>patient_nbr</code> 去重。</li>
+            <li><code>age</code> 必须属于原始十个合法年龄区间 <code>[0-10)</code> 至 <code>[90-100)</code>；<code>gender</code> 仅保留 <code>Male</code> / <code>Female</code>；<code>readmitted</code> 仅允许 <code>&lt;30</code>、<code>&gt;30</code>、<code>NO</code>；<code>diabetesMed</code> 仅允许 <code>Yes</code> / <code>No</code>。</li>
+            <li>四个数值字段必须可转换为整数，其中住院天数为 1 至 14，其余非负。</li>
+            <li>无效记录排除，不将缺失值补成 0；重复记录保留第一条通过校验的记录。</li>
+          </ul>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">使用 <code>try/except (ValueError, TypeError)</code> 处理数值转换错误。为每条有效记录增加 <code>readmit_30d</code>（0 或 1）与 <code>stay_group</code>（1–3 天、4–7 天、8–14 天）。</p>
+          <ul class="tasks">
+            <li>使用计数器保存抽样数、排除数、有效数及各排除原因，每条排除记录仅计入首个失败原因。</li>
+            <li>输出 <code>results/cleaned.csv</code> 与 <code>results/quality.json</code>。</li>
+            <li>用列表保存有效记录，用字典累计年龄组病例数，用集合统计不同患者数，用元组保存合法住院时长区间边界。</li>
+            <li>使用 <code>sum</code> 和 <code>len</code> 计算有效病例平均住院天数，用 f-string 输出保留两位小数的结果；没有有效记录时终止并说明原因。</li>
+          </ul>
+          <pre><code class="language-python">try:
+    stay = int(row["time_in_hospital"])
+except (ValueError, TypeError):
+    excluded["数值字段无法转换"] += 1
+    continue
+
+row["readmit_30d"] = int(row["readmitted"] == "<30")
+print(f"平均住院天数：{total_stay / len(valid):.2f}")</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>基本类型、算术与比较运算、布尔表达式、组合类型、循环、分支、异常处理、CSV/JSON、格式化输出。</p>
+
+          <h3 id="p3-3">3.3 步骤3：使用 NumPy 完成数值矩阵分析</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">从 <code>cleaned.csv</code> 读取有效记录，按固定顺序将住院天数、用药数量、检查次数、既往住院次数转换为 N×4 的数值矩阵。打印 <code>shape</code>、<code>ndim</code>、<code>dtype</code>，展示前 5 行以及第一列；利用切片提取住院天数和用药数量。</p>
+          <ul class="tasks">
+            <li>分别计算四个变量的均值、中位数、标准差（<code>ddof=0</code>）、最小值、最大值及 25%、75% 分位数。</li>
+            <li>使用布尔索引统计住院超过 7 天的病例数。</li>
+            <li>计算住院天数与用药数量的 Pearson 相关系数；若变量无变异或有效记录不足 2 条，报告 <code>NA</code>。</li>
+            <li>对四列进行 Z-score 标准化，零标准差列标记为不可标准化（<code>NA</code>），输出标准化前后均值用于检查。</li>
+            <li>不得对编号、年龄区间或分类标签做数值标准化。</li>
+          </ul>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">输出 <code>results/numeric_summary.csv</code>（每行一个变量）及 <code>results/numpy_summary.json</code>（矩阵维度、长住院病例数、相关系数、标准化检查结果；不可计算值用 JSON <code>null</code>）。</p>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>知识点：</strong>ndarray、shape、索引切片、axis、向量化运算、布尔索引、统计函数。</p>
+
+          <h3 id="p3-4">3.4 步骤4：使用 pandas 分析病例数据框</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">读取 <code>cleaned.csv</code> 为 DataFrame，检查 shape、dtypes、缺失值、重复编号，核对与步骤 2 的有效数一致。将年龄区间和住院时长组设置为有序类别或显式排序。</p>
+          <ol class="tasks">
+            <li>按年龄组统计病例数、平均住院天数、平均用药数量、30 天内再入院病例数和比例。</li>
+            <li>按住院时长组统计病例数、平均用药数量及 30 天内再入院比例。</li>
+            <li>按性别和 <code>diabetesMed</code> 进行交叉计数。</li>
+            <li>使用多条件筛选提取住院超过 7 天且 30 天内再入院的病例，按住院天数及用药数量降序排序，编号升序作为并列排序规则。</li>
+            <li>使用 <code>groupby</code>、<code>agg</code>、<code>crosstab</code>、布尔筛选及 <code>sort_values</code> 完成，不手工录入统计结果。</li>
+          </ol>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">输出 <code>age_summary.csv</code>、<code>stay_summary.csv</code>、<code>medication_crosstab.csv</code>、<code>long_stay_readmitted.csv</code>，均在 <code>results/</code> 下。</p>
+          <div class="book-callout">分组统计表含 <code>n</code>、<code>readmit_30d_n</code> 以及 <code>readmit_30d_pct</code>（0 至 100 的百分数）。无病例组比例为 <code>NA</code>，不设为 0；可省略空组，但须在报告说明。30 天内再入院比例 = 该组 <code>&lt;30</code> 记录数 / 该组有效记录数 × 100%。统计单位为住院记录。</div>
+
+          <h3 id="p3-5">3.5 步骤5：使用 random 开展重复抽样分析</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">在同一份有效数据中，用独立的 <code>random.Random(seed + 1)</code> 对记录索引进行 100 次无放回抽样，每次抽取 100 条记录；有效数不足 100 时终止该步骤并明确提示。</p>
+          <ul class="tasks">
+            <li>每次计算平均住院天数和 30 天内再入院比例，保存 100 行结果至 <code>results/resampling.csv</code>（<code>iteration</code>、<code>mean_stay</code>、<code>readmit_30d_pct</code>）。</li>
+            <li>使用 NumPy 计算 100 次结果的均值、标准差和最小最大值，在报告中与完整个人样本的统计结果比较。</li>
+          </ul>
+          <div class="book-callout">重复之间允许抽到同一条记录；这只是抽样波动演示，不作为独立患者推断或置信区间。</div>
+
+          <h3 id="p3-6">3.6 步骤6：使用 Matplotlib 绘制图表</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">所有图表由前述数据及统计表生成，设置标题、坐标轴名称、必要单位和适当刻度，保存 PNG（建议 <code>dpi=150</code> 或以上），不依赖手工截图。每张图独立绘制。</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>图表</th><th>数据来源</th><th>文件名</th></tr></thead>
+              <tbody>
+                <tr><td>住院天数直方图（整数分箱，1 至 14 天）</td><td><code>cleaned.csv</code></td><td><code>fig_stay_hist.png</code></td></tr>
+                <tr><td>年龄组 30 天内再入院比例柱状图</td><td><code>age_summary.csv</code></td><td><code>fig_age_readmit.png</code></td></tr>
+                <tr><td>用药数量与住院天数散点图（透明度降低重叠）</td><td><code>cleaned.csv</code></td><td><code>fig_med_stay.png</code></td></tr>
+                <tr><td>100 次抽样平均住院天数折线图（可加完整样本均值参考线）</td><td><code>resampling.csv</code></td><td><code>fig_sampling.png</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="book-callout">年龄组图纵轴明确为百分比，年龄按自然顺序排列。可使用英文图题避免中文字体缺失。调用 <code>savefig</code> 后关闭图形。不得使用 seaborn 替代 Matplotlib 基本绘图练习。</div>
+
+          <h3 id="p3-7">3.7 步骤7：自动生成综合报告并整合程序</h3>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">将读取、抽样、校验、NumPy 统计、pandas 分析、重复抽样、绘图、报告写入组织为函数，由 <code>main()</code> 按顺序调用。</p>
+          <ul class="tasks">
+            <li>使用 <code>if __name__ == '__main__':</code> 作为入口。</li>
+            <li>路径集中定义，使用相对路径或基于脚本目录定位文件。</li>
+            <li>使用 <code>Path.mkdir</code> 创建结果目录；通过 <code>print</code> 提示各步骤完成情况。</li>
+          </ul>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">使用 f-string 和文件写入自动生成 <code>results/report.md</code>，必须包含：</p>
+          <ul class="tasks">
+            <li>数据来源、学号、随机种子、抽样量、有效记录数、排除原因及不同患者数。</li>
+            <li>平均住院天数、平均用药数量、总体 30 天内再入院比例及分母。</li>
+            <li>年龄分组和住院时长分组的主要发现（附病例数及比例）。</li>
+            <li>NumPy 相关系数及其描述性解释。</li>
+            <li>100 次随机抽样波动及与完整样本的比较。</li>
+            <li>四张图的相对路径引用及说明。</li>
+            <li>分析局限：同一患者可能多次住院、随机子样本不代表全部医院或人群、相关性不等于因果、缺失排除可能引入偏差。</li>
+          </ul>
+          <div class="book-callout">报告数字必须由代码计算，禁止预填固定结果。学生可以补充自己的解释，但自动生成的报告应能独立阅读。无需调用大模型。</div>
+        </section>
+
+        <section class="exercise" id="p4">
+          <h2>4. 最终成果</h2>
+          <pre><code>project/
+├── diabetic_data.csv         # 原始文件，不提交
+├── main.py
+└── results/
+    ├── sample.csv
+    ├── cleaned.csv
+    ├── quality.json
+    ├── numeric_summary.csv
+    ├── numpy_summary.json
+    ├── age_summary.csv
+    ├── stay_summary.csv
+    ├── medication_crosstab.csv
+    ├── long_stay_readmitted.csv
+    ├── resampling.csv
+    ├── fig_stay_hist.png
+    ├── fig_age_readmit.png
+    ├── fig_med_stay.png
+    ├── fig_sampling.png
+    └── report.md</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);"><strong>运行方式：</strong><code>python main.py</code>（首次运行按程序提示输入学号）。重复输入相同学号，使用同一原始文件和相同运行环境，应获得一致的统计结果。截图不能替代源代码和实际结果文件。</p>
+        </section>
+
+        <section class="exercise" id="p5">
+          <h2>5. 提交与评分</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">提交 <code>main.py</code> 与完整 <code>results/</code> 目录中的结果文件，不提交原始数据或虚拟环境。</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>评分项</th><th>分值</th><th>核心验收要求</th></tr></thead>
+              <tbody>
+                <tr><td>原始读取与个人随机抽样</td><td>10</td><td>CSV 读取、固定种子、2000 条无放回抽样</td></tr>
+                <tr><td>Python 基础处理</td><td>20</td><td>类型、组合类型、循环、分支、校验及文件输出</td></tr>
+                <tr><td>NumPy 数值计算</td><td>15</td><td>矩阵、切片、统计、标准化与相关性</td></tr>
+                <tr><td>pandas 数据分析</td><td>20</td><td>分组汇总、交叉表、筛选排序、比例口径</td></tr>
+                <tr><td>random 重复抽样</td><td>10</td><td>100 次抽样及波动分析</td></tr>
+                <tr><td>Matplotlib 可视化</td><td>15</td><td>四图准确、可读、自动保存</td></tr>
+                <tr><td>程序整合与报告</td><td>10</td><td>一键运行、函数化、报告与数据一致</td></tr>
+                <tr><td>合计</td><td>100</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section class="exercise" id="p6">
-          <h2>6. 提交</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">提交前自查：</p>
+          <h2>6. 提交前自查</h2>
           <ol class="tasks">
-            <li>换一个目录，按报告中的运行方式一条命令能跑通。</li>
-            <li>结果文件都是本次运行生成的。</li>
-            <li>报告里的每个数字都能在统计表里找到。</li>
+            <li>抽样数 = 有效数 + 排除数。</li>
+            <li>年龄组和住院时长组病例数分别合计为有效数。</li>
+            <li>两类分组的 30 天内再入院数分别合计为总体事件数。</li>
+            <li>所有比例在 0 至 100 之间或 <code>NA</code>。</li>
+            <li>NumPy 均值与纯 Python 均值一致（容许浮点误差）。</li>
+            <li>重复抽样表 100 行。</li>
+            <li>图表和报告数字对应。</li>
+            <li>更换目录后可运行。</li>
+            <li>结果无硬编码。</li>
           </ol>
         </section>
       </article>
@@ -182,6 +318,7 @@ print(len(mine))             # 个人切片包含的住院记录数</code></pre>
             range.selectNodeContents(code);
             const sel = window.getSelection();
             sel.removeAllRanges();
+            sel.addRange(range);
             btn.textContent = '请 Ctrl+C';
             setTimeout(() => { btn.textContent = '复制'; }, 1200);
           }

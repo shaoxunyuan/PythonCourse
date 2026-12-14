@@ -24,12 +24,12 @@
 | 11 | Python 中文分词与文本词频统计 | `sop11-jieba.html` |
 | 12 | Python random 随机数应用 | `sop12-random.html` |
 | 13 | Claude Code 与 DeepSeek API 实战 | `sop13-claude-code.html` |
-| 综合 | 综合训练：数据分析与智能报告平台 | `sop14-final.html` |
+| 综合 | 综合训练：糖尿病住院病例数据综合分析 | `sop14-final.html` |
 
 ## 近期变更
 
 - 新增实验 12：`random` 与 `string` / `collections` / `datetime`·`time` 组合练习与演示。
 - 原 Claude Code 实验后移为实验 13；旧链接 `sop12-claude-code.html` / `12-claude-code.html` 保留跳转。
-- 新增综合训练：演示 `14-final.html`、练习 `sop14-final.html`，启动包 `data/final_starter.zip`。
+- 综合训练改版为统一主题的七步流程：演示 `14-final.html`、练习 `sop14-final.html`。
 
 本站为静态 GitHub Pages（`docs/` 直出）。推送 `main` 后由 `.github/workflows/deploy.yml` 发布。

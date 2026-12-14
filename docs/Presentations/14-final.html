@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>综合训练 · Python 高级应用</title>
+  <title>综合训练：糖尿病住院病例数据综合分析 · Python 高级应用</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -361,140 +361,188 @@
   <div class="reveal">
     <div class="slides">
       <section data-page="01">
-        <h1>综合训练</h1>
-        <p class="subtitle">糖尿病住院病例数据分析与智能报告平台 · 数据分析全流程</p>
+        <h1>综合训练：糖尿病住院病例数据综合分析</h1>
+        <p class="subtitle">一份数据贯穿七步 · 从原始病例表到自动生成的报告</p>
         <ul class="goals">
-          <li>一份数据完成一个完整分析项目</li>
-          <li>按学号尾号取个人数据切片</li>
-          <li>清洗、统计、可视化与报告</li>
-          <li>交付齐全后提交</li>
+          <li>读取数据并用学号抽取个人样本</li>
+          <li>基础校验、NumPy 数值分析、pandas 分组汇总</li>
+          <li>重复抽样、四张图、自动生成报告</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>01</span></div>
       </section>
 
       <section data-page="02">
-        <h2>训练定位</h2>
+        <h2>数据与本实验使用的字段</h2>
         <ul>
-          <li>用 <code>diabetic_data.csv</code> 完成一个完整的分析项目</li>
-          <li>覆盖读取 → 清洗 → 统计 → 图表 → 报告全流程</li>
-          <li>产出一个可一键运行的程序与配套结果文件</li>
+          <li><code>diabetic_data.csv</code>：101,766 条住院记录 × 50 个字段</li>
+          <li>一行是一次住院记录，同一患者可能多次住院</li>
+          <li>用于教学性描述统计，不用于临床诊断或预测</li>
         </ul>
-        <div class="students">
-          <div class="chip">方向 A<strong>再入院风险初筛</strong></div>
-          <div class="chip">方向 B<strong>住院时长影响因素</strong></div>
-          <div class="chip">方向 C<strong>用药结构分析</strong></div>
+        <div class="term-table">
+          <div class="k">age</div><div>年龄区间，例如 [50-60)</div>
+          <div class="k">time_in_hospital</div><div>住院天数（1–14）</div>
+          <div class="k">num_medications</div><div>用药数量</div>
+          <div class="k">num_lab_procedures</div><div>实验室检查次数</div>
+          <div class="k">number_inpatient</div><div>前一年住院次数</div>
+          <div class="k">readmitted</div><div>&lt;30 / &gt;30 / NO</div>
         </div>
-        <div class="band band-gray">三个方向使用同一份切片与同一套评分标准；文本词频作为附加能力证明。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>02</span></div>
       </section>
 
-      <section data-page="03">
-        <h2>数据切片</h2>
-        <div class="term-table">
-          <div class="k">切片字段</div><div>patient_nbr（患者编号）</div>
-          <div class="k">切片规则</div><div>patient_nbr % 10 == 学号尾号（0–9）</div>
-          <div class="k">切片结果</div><div>每人一份子集，规模在 1 万条上下</div>
+      <section data-page="03" class="compact">
+        <h2>七个步骤</h2>
+        <div class="flow-list">
+          <div class="row"><div class="n">1</div><div>读取原始数据，用学号作为种子抽样 2000 条</div></div>
+          <div class="row"><div class="n">2</div><div>基础语法校验与转换，输出 cleaned.csv / quality.json</div></div>
+          <div class="row"><div class="n">3</div><div>NumPy 数值矩阵：统计量、相关系数、标准化</div></div>
+          <div class="row"><div class="n">4</div><div>pandas：分组汇总、交叉表、筛选排序</div></div>
+          <div class="row"><div class="n">5</div><div>random 重复抽样 100 次，观察波动</div></div>
+          <div class="row"><div class="n">6</div><div>Matplotlib 绘制四张图</div></div>
+          <div class="row"><div class="n">7</div><div>整合为函数，一键运行并生成 report.md</div></div>
         </div>
-        <pre><code class="language-python" data-trim>
-tail = 3                     # 改成你的学号尾号
-mine = [r for r in rows if int(r["patient_nbr"]) % 10 == tail]
-print(len(mine))             # 个人切片包含的住院记录数
-        </code></pre>
-        <div class="band band-green">全班每人拿到不同的切片，统计数字各不相同。</div>
+        <div class="band band-blue">每一步的输出是下一步的输入，不另选题，也不跳步。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>03</span></div>
       </section>
 
-      <section data-page="04">
-        <h2>任务分档与分值</h2>
-        <div class="term-table">
-          <div class="k">T1 必做</div><div>40 分 · 读取体检、清洗、纯 Python 统计、分组导出</div>
-          <div class="k">T2 进阶</div><div>35 分 · 两张图、函数化、异常处理、报告</div>
-          <div class="k">T3 挑战</div><div>15 分 · NumPy 数值分析、jieba 词频</div>
-          <div class="k">工程规范</div><div>10 分 · 目录结构、运行方式、日志、无写死数值</div>
-        </div>
-        <div class="band band-blue">任务按难度分档：完成 T1 达到基本要求，T2、T3 逐级提升。</div>
+      <section data-page="04" class="compact">
+        <h2>步骤1 · 读取与个人抽样</h2>
+        <pre><code class="language-python" data-trim>
+import csv, random
+
+with open("diabetic_data.csv", newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+seed = int("".join(ch for ch in student_id if ch.isdigit()))
+sample = random.Random(seed).sample(rows, 2000)
+        </code></pre>
+        <ul>
+          <li>打印原始行数、列数、字段名与第一条记录</li>
+          <li>数据不足 2000 条时明确报错，不改变样本规模</li>
+          <li>同一学号 + 同一原始文件 → 同一样本</li>
+          <li>样本存为 <code>results/sample.csv</code>，保留 10 个字段</li>
+        </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>04</span></div>
       </section>
 
       <section data-page="05" class="compact">
-        <h2>T1 必做（40 分）</h2>
-        <div class="flow-list">
-          <div class="row"><div class="n">1</div><div>读取数据并完成体检：行数、列数、字段类型</div></div>
-          <div class="row"><div class="n">2</div><div>清洗："?" 转空值；处理关键字段（gender / age / readmitted）缺失的行</div></div>
-          <div class="row"><div class="n">3</div><div>用纯 Python 读 CSV，计算任一数值字段（如 time_in_hospital）的均值</div></div>
-          <div class="row"><div class="n">4</div><div>按年龄组统计再入院率，导出 results/stats.csv（含样本量列）</div></div>
+        <h2>步骤2 · 校验与字段转换</h2>
+        <div class="two-col">
+          <div>
+            <div class="col-head blue">校验规则</div>
+            <ul>
+              <li>编号非空且不为 <code>?</code>；按 encounter_id 去重</li>
+              <li>age 属于十个合法区间，gender 仅 Male/Female</li>
+              <li>readmitted 仅 &lt;30 / &gt;30 / NO</li>
+              <li>住院天数 1–14，其余数值非负</li>
+              <li>无效记录排除，缺失值不补 0</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-head green">新增与输出</div>
+            <ul>
+              <li><code>readmit_30d</code>：0 或 1</li>
+              <li><code>stay_group</code>：1–3、4–7、8–14 天</li>
+              <li>计数器记录各排除原因（只计首个原因）</li>
+              <li><code>cleaned.csv</code>、<code>quality.json</code></li>
+              <li>无有效记录时终止并说明</li>
+            </ul>
+          </div>
         </div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>05</span></div>
       </section>
 
       <section data-page="06" class="compact">
-        <h2>T2 进阶（35 分）与 T3 挑战（15 分）</h2>
-        <div class="two-col">
-          <div>
-            <div class="col-head green">T2 进阶</div>
-            <ul>
-              <li>再入院率柱状图 <code>fig_rate.png</code>（标题、标签、单位）</li>
-              <li>住院天数分布图 <code>fig_dist.png</code></li>
-              <li>函数化：读取、清洗、统计、绘图分别写成函数</li>
-              <li><code>try/except</code> 与自定义异常</li>
-              <li><code>report.md</code> 四小节</li>
-            </ul>
-          </div>
-          <div>
-            <div class="col-head orange">T3 挑战</div>
-            <ul>
-              <li>NumPy：相关系数、四分位数、标准化</li>
-              <li>jieba：《三国演义》词频 Top20</li>
-            </ul>
-          </div>
-        </div>
+        <h2>步骤3 · NumPy 数值矩阵</h2>
+        <pre><code class="language-python" data-trim>
+mat = df[["time_in_hospital", "num_medications",
+          "num_lab_procedures", "number_inpatient"]].to_numpy()
+print(mat.shape, mat.ndim, mat.dtype)
+print(mat[:5], mat[:, 0])
+
+corr = np.corrcoef(mat[:, 0], mat[:, 1])[0, 1]
+        </code></pre>
+        <ul>
+          <li>四个变量各算均值、中位数、标准差（ddof=0）、极值与四分位数</li>
+          <li>布尔索引统计住院超过 7 天的病例数</li>
+          <li>零标准差列、样本不足 2 条时标为 NA</li>
+          <li>标准化前后均值对照，编号与分类标签不做标准化</li>
+        </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>06</span></div>
       </section>
 
-      <section data-page="07">
-        <h2>交付内容</h2>
-        <div class="file-box">程序与结果
-├── 主程序                  函数化，一键运行（必做）
-└── results/
-    ├── stats.csv           分组统计表（含样本量，T1）
-    ├── fig_rate.png        再入院率柱状图（T1）
-    ├── report.md           分析报告（必做）
-    ├── fig_dist.png        住院天数分布图（T2）
-    └── wordfreq_top20.csv  词频表（T3）</div>
-        <div class="band band-gray">数据文件与文本语料留在本机；文件命名清晰、与报告中的说明一致即可。</div>
+      <section data-page="07" class="compact">
+        <h2>步骤4 · pandas 分析</h2>
+        <ul>
+          <li>年龄组：病例数、平均住院天数、平均用药数、30 天内再入院数与比例</li>
+          <li>住院时长组：病例数、平均用药数、30 天内再入院比例</li>
+          <li>性别 × diabetesMed 交叉计数</li>
+          <li>筛选住院 &gt;7 天且 30 天内再入院，按住院天数、用药数降序，编号升序</li>
+        </ul>
+        <pre><code class="language-python" data-trim>
+g = df.groupby("age", observed=True).agg(
+    n=("encounter_id", "size"),
+    readmit_30d_n=("readmit_30d", "sum"))
+g["readmit_30d_pct"] = g["readmit_30d_n"] / g["n"] * 100
+        </code></pre>
+        <div class="band band-orange">比例分母是该组有效记录数；无病例组写 NA，不写 0。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>07</span></div>
       </section>
 
-      <section data-page="08">
-        <h2>评分维度</h2>
-        <div class="term-table">
-          <div class="k">功能正确性 40%</div><div>程序可运行；统计结果可核对</div>
-          <div class="k">模块化与代码质量 20%</div><div>函数化、命名清晰、参数集中在文件开头</div>
-          <div class="k">数据处理严谨性 20%</div><div>清洗规则明确、切片正确、异常处理到位</div>
-          <div class="k">可视化与报告 20%</div><div>图表规范；报告数字与 stats.csv 对应</div>
+      <section data-page="08" class="compact">
+        <h2>步骤5–6 · 重复抽样与四张图</h2>
+        <div class="two-col">
+          <div>
+            <div class="col-head orange">重复抽样</div>
+            <ul>
+              <li><code>random.Random(seed + 1)</code></li>
+              <li>100 次，每次无放回抽 100 条</li>
+              <li>记录 mean_stay 与 readmit_30d_pct</li>
+              <li>结果存 <code>resampling.csv</code></li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-head blue">四张图</div>
+            <ul>
+              <li><code>fig_stay_hist.png</code> 住院天数直方图</li>
+              <li><code>fig_age_readmit.png</code> 年龄组再入院比例</li>
+              <li><code>fig_med_stay.png</code> 用药与住院天数散点</li>
+              <li><code>fig_sampling.png</code> 100 次抽样折线</li>
+            </ul>
+          </div>
         </div>
+        <div class="band band-green">每张图独立绘制，标题、坐标轴、单位齐全，savefig 后关闭图形。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>08</span></div>
       </section>
 
       <section data-page="09" class="compact">
-        <h2>提交前自查</h2>
-        <ul>
-          <li>换一个目录，按报告中的运行方式一条命令能跑通</li>
-          <li><code>results/</code> 里的文件都是本次运行生成的</li>
-          <li>报告里的每个数字都能在统计表里找到</li>
-        </ul>
+        <h2>步骤7 · 整合与最终成果</h2>
+        <div class="file-box">project/
+├── diabetic_data.csv     原始文件，不提交
+├── main.py
+└── results/
+    ├── sample.csv  cleaned.csv  quality.json
+    ├── numeric_summary.csv  numpy_summary.json
+    ├── age_summary.csv  stay_summary.csv
+    ├── medication_crosstab.csv  long_stay_readmitted.csv
+    ├── resampling.csv
+    ├── fig_stay_hist.png  fig_age_readmit.png
+    ├── fig_med_stay.png   fig_sampling.png
+    └── report.md</div>
+        <div class="band band-gray">读取、抽样、校验、统计、绘图、报告各写成函数，main() 依次调用，路径集中定义。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>09</span></div>
       </section>
 
-      <section data-page="10">
-        <h2>要点回顾</h2>
-        <ul>
-          <li>一份数据一条主线：从单条记录走向完整分析项目</li>
-          <li>个人切片：每人一份子集，统计数字各不相同</li>
-          <li>函数化 + 参数集中：代码质量的核心要求</li>
-          <li>交付文件齐全、结果可核对是提交的前提</li>
-        </ul>
-        <div class="band band-orange">常见失分点：空白图、写死数值、报告数字与表格对不上、代码含本机绝对路径。</div>
+      <section data-page="10" class="compact">
+        <h2>评分与自查</h2>
+        <div class="term-table">
+          <div class="k">抽取与校验 30</div><div>读取、固定种子抽样 2000 条；校验、转换与文件输出</div>
+          <div class="k">NumPy 15</div><div>矩阵、切片、统计、标准化、相关性</div>
+          <div class="k">pandas 20</div><div>分组汇总、交叉表、筛选排序、比例口径</div>
+          <div class="k">随机 10</div><div>100 次重复抽样与波动分析</div>
+          <div class="k">图表 15</div><div>四图准确、可读、自动保存</div>
+          <div class="k">整合与报告 10</div><div>一键运行、函数化、报告与数据一致</div>
+        </div>
+        <div class="band band-orange">自查：抽样数 = 有效数 + 排除数；分组计数合计为有效数；比例在 0–100 或 NA；无硬编码。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>10</span></div>
       </section>
     </div>
