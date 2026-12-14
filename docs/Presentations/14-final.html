@@ -367,7 +367,7 @@
           <li>一份数据完成一个完整分析项目</li>
           <li>按学号尾号取个人数据切片</li>
           <li>清洗、统计、可视化与报告</li>
-          <li>结果可复现，交付齐全后打包提交</li>
+          <li>交付齐全后打包提交</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>01</span></div>
       </section>
@@ -389,12 +389,11 @@
       </section>
 
       <section data-page="03">
-        <h2>数据切片与可复现</h2>
+        <h2>数据切片</h2>
         <div class="term-table">
           <div class="k">切片字段</div><div>patient_nbr（患者编号）</div>
           <div class="k">切片规则</div><div>patient_nbr % 10 == 学号尾号（0–9）</div>
-          <div class="k">随机种子</div><div>SEED = 42，写在参数集中区</div>
-          <div class="k">复现要求</div><div>固定种子连续运行两次，结果完全一致</div>
+          <div class="k">切片结果</div><div>每人一份子集，规模在 1 万条上下</div>
         </div>
         <pre><code class="language-python" data-trim>
 tail = 3                     # 改成你的学号尾号
@@ -410,7 +409,7 @@ print(len(mine))             # 个人切片包含的住院记录数
         <div class="term-table">
           <div class="k">T1 必做</div><div>40 分 · 读取体检、清洗、纯 Python 统计、分组导出</div>
           <div class="k">T2 进阶</div><div>35 分 · 两张图、函数化、异常处理、报告</div>
-          <div class="k">T3 挑战</div><div>15 分 · NumPy 数值分析、jieba 词频、可复现抽样</div>
+          <div class="k">T3 挑战</div><div>15 分 · NumPy 数值分析、jieba 词频</div>
           <div class="k">工程规范</div><div>10 分 · 目录结构、运行方式、日志、无写死数值</div>
         </div>
         <div class="band band-blue">任务按难度分档：完成 T1 达到基本要求，T2、T3 逐级提升。</div>
@@ -446,7 +445,6 @@ print(len(mine))             # 个人切片包含的住院记录数
             <ul>
               <li>NumPy：相关系数、四分位数、标准化</li>
               <li>jieba：《三国演义》词频 Top20</li>
-              <li>固定 SEED 抽样 500 条，两次运行一致</li>
             </ul>
           </div>
         </div>
@@ -461,7 +459,6 @@ print(len(mine))             # 个人切片包含的住院记录数
 │   ├── stats.csv           分组统计表（含样本量）
 │   ├── fig_rate.png        再入院率柱状图
 │   ├── fig_dist.png        住院天数分布图（T2）
-│   ├── sample_500.csv      可复现抽样（T3）
 │   ├── wordfreq_top20.csv  词频表（T3）
 │   └── report.md           四小节报告</div>
         <div class="band band-gray">数据文件与文本语料留在本机，压缩包只包含上述清单文件。</div>
@@ -485,7 +482,6 @@ print(len(mine))             # 个人切片包含的住院记录数
           <li>压缩包命名：<code>学号_python_final.zip</code></li>
           <li>提交前自查：解压到新目录后按 <code>report.md</code> 的运行方式一条命令能跑通</li>
           <li>报告里的每个数字都能在 <code>stats.csv</code> 里找到</li>
-          <li>固定 SEED 连续运行两次，<code>sample_500.csv</code> 完全一致</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>09</span></div>
       </section>
@@ -494,9 +490,9 @@ print(len(mine))             # 个人切片包含的住院记录数
         <h2>要点回顾</h2>
         <ul>
           <li>一份数据一条主线：从单条记录走向完整分析项目</li>
-          <li>个人切片 + 固定种子：结果各不相同且可复现</li>
+          <li>个人切片：每人一份子集，统计数字各不相同</li>
           <li>函数化 + 参数集中：代码质量的核心要求</li>
-          <li>交付文件齐全、结果可复现是提交的前提</li>
+          <li>交付文件齐全、结果可核对是提交的前提</li>
         </ul>
         <div class="band band-orange">常见失分点：空白图、写死数值、报告数字与表格对不上、代码含本机绝对路径。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>10</span></div>

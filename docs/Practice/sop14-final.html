@@ -92,7 +92,7 @@ python main.py</code></pre>
           <pre><code class="language-python">tail = 3                     # 改成你的学号尾号
 mine = [r for r in rows if int(r["patient_nbr"]) % 10 == tail]
 print(len(mine))             # 个人切片包含的住院记录数</code></pre>
-          <div class="book-callout">全班每人拿到不同的切片，统计数字各不相同。随机抽样时固定 <code>SEED = 42</code>，保证两次运行结果完全一致。</div>
+          <div class="book-callout">全班每人拿到不同的切片，统计数字各不相同。</div>
         </section>
 
         <section class="exercise" id="p4">
@@ -119,7 +119,6 @@ print(len(mine))             # 个人切片包含的住院记录数</code></pre>
           <ol>
             <li>NumPy：计算 <code>num_medications</code> 与 <code>time_in_hospital</code> 的相关系数、住院天数的四分位数、标准化前后的均值对比，结果写入报告。</li>
             <li>jieba：统计《三国演义》指定回目的词频 Top20，导出 <code>results/wordfreq_top20.csv</code>（词、频次两列）。</li>
-            <li>随机抽样：固定 <code>SEED</code> 抽取 500 条样本导出 <code>results/sample_500.csv</code>，连续运行两次结果完全一致。</li>
           </ol>
 
           <h3 id="p4-4">4.4 工程规范（10 分）</h3>
@@ -145,7 +144,6 @@ print(len(mine))             # 个人切片包含的住院记录数</code></pre>
                 <tr><td><code>results/report.md</code></td><td>报告：运行方式 / 数据与清洗 / 主要发现 / 结论（必交）</td></tr>
                 <tr><td><code>results/fig_dist.png</code></td><td>住院天数分布图（完成 T2 后交付）</td></tr>
                 <tr><td><code>results/wordfreq_top20.csv</code></td><td>词频表（完成 T3 后交付）</td></tr>
-                <tr><td><code>results/sample_500.csv</code></td><td>可复现抽样（完成 T3 后交付）</td></tr>
               </tbody>
             </table>
           </div>
@@ -159,7 +157,6 @@ print(len(mine))             # 个人切片包含的住院记录数</code></pre>
             <li>解压到新目录后，按 <code>report.md</code> 的运行方式一条命令能跑通。</li>
             <li><code>results/</code> 里的文件都是本次运行生成的。</li>
             <li>报告里的每个数字都能在 <code>stats.csv</code> 里找到。</li>
-            <li>固定 <code>SEED</code> 连续运行两次，<code>sample_500.csv</code> 完全一致。</li>
           </ol>
           <div class="book-callout">打包为 <code>学号_python_final.zip</code> 后提交。</div>
         </section>
