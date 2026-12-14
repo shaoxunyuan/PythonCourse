@@ -367,7 +367,7 @@
           <li>一份数据完成一个完整分析项目</li>
           <li>按学号尾号取个人数据切片</li>
           <li>清洗、统计、可视化与报告</li>
-          <li>交付齐全后打包提交</li>
+          <li>交付齐全后提交</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>01</span></div>
       </section>
@@ -377,7 +377,7 @@
         <ul>
           <li>用 <code>diabetic_data.csv</code> 完成一个完整的分析项目</li>
           <li>覆盖读取 → 清洗 → 统计 → 图表 → 报告全流程</li>
-          <li>产出一个可一键运行的 <code>main.py</code> 与 <code>results/</code> 交付文件</li>
+          <li>产出一个可一键运行的程序与配套结果文件</li>
         </ul>
         <div class="students">
           <div class="chip">方向 A<strong>再入院风险初筛</strong></div>
@@ -452,16 +452,16 @@ print(len(mine))             # 个人切片包含的住院记录数
       </section>
 
       <section data-page="07">
-        <h2>交付清单</h2>
-        <div class="file-box">学号_python_final.zip
-├── main.py                 函数化主程序（一键运行）
-├── results/
-│   ├── stats.csv           分组统计表（含样本量）
-│   ├── fig_rate.png        再入院率柱状图
-│   ├── fig_dist.png        住院天数分布图（T2）
-│   ├── wordfreq_top20.csv  词频表（T3）
-│   └── report.md           四小节报告</div>
-        <div class="band band-gray">数据文件与文本语料留在本机，压缩包只包含上述清单文件。</div>
+        <h2>交付内容</h2>
+        <div class="file-box">程序与结果
+├── 主程序                  函数化，一键运行（必做）
+└── results/
+    ├── stats.csv           分组统计表（含样本量，T1）
+    ├── fig_rate.png        再入院率柱状图（T1）
+    ├── report.md           分析报告（必做）
+    ├── fig_dist.png        住院天数分布图（T2）
+    └── wordfreq_top20.csv  词频表（T3）</div>
+        <div class="band band-gray">数据文件与文本语料留在本机；文件命名清晰、与报告中的说明一致即可。</div>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>07</span></div>
       </section>
 
@@ -477,11 +477,11 @@ print(len(mine))             # 个人切片包含的住院记录数
       </section>
 
       <section data-page="09" class="compact">
-        <h2>打包与提交</h2>
+        <h2>提交前自查</h2>
         <ul>
-          <li>压缩包命名：<code>学号_python_final.zip</code></li>
-          <li>提交前自查：解压到新目录后按 <code>report.md</code> 的运行方式一条命令能跑通</li>
-          <li>报告里的每个数字都能在 <code>stats.csv</code> 里找到</li>
+          <li>换一个目录，按报告中的运行方式一条命令能跑通</li>
+          <li><code>results/</code> 里的文件都是本次运行生成的</li>
+          <li>报告里的每个数字都能在统计表里找到</li>
         </ul>
         <div class="slide-footer"><span>Python 高级应用 · 综合训练</span><span>09</span></div>
       </section>

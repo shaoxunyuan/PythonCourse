@@ -26,7 +26,7 @@
               <a href="#p4-4"><span class="n">4.4</span>工程规范（10 分）</a>
             </div>
           </li>
-          <li><a class="lv1" href="#p5">5. 交付清单</a></li>
+          <li><a class="lv1" href="#p5">5. 交付内容</a></li>
           <li><a class="lv1" href="#p6">6. 提交</a></li>
         </ul>
       </div>
@@ -51,7 +51,7 @@
           </div>
           <div>
             <strong>提交方式</strong>
-            <span>打包提交 <code>学号_python_final.zip</code></span>
+            <span>提交程序、结果文件与报告</span>
           </div>
         </div>
 
@@ -132,33 +132,32 @@ print(len(mine))             # 个人切片包含的住院记录数</code></pre>
         </section>
 
         <section class="exercise" id="p5">
-          <h2>5. 交付清单</h2>
-          <p style="margin: 0 0 10px; color: var(--ink-light);">压缩包 <code>学号_python_final.zip</code> 中包含以下文件：</p>
+          <h2>5. 交付内容</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">围绕任务要求，产出的结果应包含以下内容：</p>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>文件</th><th>要求</th></tr></thead>
+              <thead><tr><th>内容</th><th>要求</th></tr></thead>
               <tbody>
-                <tr><td><code>main.py</code></td><td>函数化主程序，一键运行出全部结果（必交）</td></tr>
-                <tr><td><code>results/stats.csv</code></td><td>分组统计表，含样本量列（必交）</td></tr>
-                <tr><td><code>results/fig_rate.png</code></td><td>再入院率柱状图（必交）</td></tr>
-                <tr><td><code>results/report.md</code></td><td>报告：运行方式 / 数据与清洗 / 主要发现 / 结论（必交）</td></tr>
-                <tr><td><code>results/fig_dist.png</code></td><td>住院天数分布图（完成 T2 后交付）</td></tr>
-                <tr><td><code>results/wordfreq_top20.csv</code></td><td>词频表（完成 T3 后交付）</td></tr>
+                <tr><td>主程序</td><td>函数化，一键运行出全部结果（必做）</td></tr>
+                <tr><td>分组统计表</td><td>含样本量列（T1 必做）</td></tr>
+                <tr><td>再入院率柱状图</td><td>标题、坐标轴标签、单位齐全（T1 必做）</td></tr>
+                <tr><td>分析报告</td><td>运行方式 / 数据与清洗 / 主要发现 / 结论（必做）</td></tr>
+                <tr><td>住院天数分布图</td><td>完成 T2 后产出</td></tr>
+                <tr><td>词频表</td><td>完成 T3 后产出</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="book-callout">压缩包中只包含上述清单文件；数据文件与文本语料留在本机，报告模板 <code>report_template.md</code> 写完后另存为 <code>results/report.md</code>。</div>
+          <div class="book-callout">结果文件集中放在同一个目录下，命名清晰、与报告中的说明一致；数据文件与文本语料留在本机，无需一并提交。</div>
         </section>
 
         <section class="exercise" id="p6">
           <h2>6. 提交</h2>
           <p style="margin: 0 0 10px; color: var(--ink-light);">提交前自查：</p>
           <ol class="tasks">
-            <li>解压到新目录后，按 <code>report.md</code> 的运行方式一条命令能跑通。</li>
-            <li><code>results/</code> 里的文件都是本次运行生成的。</li>
-            <li>报告里的每个数字都能在 <code>stats.csv</code> 里找到。</li>
+            <li>换一个目录，按报告中的运行方式一条命令能跑通。</li>
+            <li>结果文件都是本次运行生成的。</li>
+            <li>报告里的每个数字都能在统计表里找到。</li>
           </ol>
-          <div class="book-callout">打包为 <code>学号_python_final.zip</code> 后提交。</div>
         </section>
       </article>
     </main>
