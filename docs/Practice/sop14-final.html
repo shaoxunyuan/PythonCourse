@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>期末综合训练：糖尿病住院病例数据分析与智能报告平台</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./practice.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+  <div class="book-shell practice-page">
+    <aside class="book-sidebar" aria-label="本页目录">
+      <div class="toc-scroll">
+        <div class="toc__title">目录</div>
+        <ul class="book-nav toc">
+          <li><a class="lv1" href="#p1">1. 训练概述</a></li>
+          <li><a class="lv1" href="#p2">2. 下载材料</a></li>
+          <li><a class="lv1" href="#p3">3. 数据切片</a></li>
+          <li>
+            <a class="lv1" href="#p4">4. 任务要求</a>
+            <div class="lv2">
+              <a href="#p4-1"><span class="n">4.1</span>必做 T1（40 分）</a>
+              <a href="#p4-2"><span class="n">4.2</span>进阶 T2（35 分）</a>
+              <a href="#p4-3"><span class="n">4.3</span>挑战 T3（15 分）</a>
+              <a href="#p4-4"><span class="n">4.4</span>工程规范（10 分）</a>
+            </div>
+          </li>
+          <li><a class="lv1" href="#p5">5. 交付清单</a></li>
+          <li><a class="lv1" href="#p6">6. 自检与提交</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="book-main">
+      <article class="article">
+        <div class="practice-breadcrumb">
+          <a href="./">Practice</a><span class="sep">/</span>期末综合训练
+        </div>
+        <h1>期末综合训练：糖尿病住院病例数据分析与智能报告平台</h1>
+        <p class="practice-lead">用课程主线数据，独立完成一个从读取、清洗、统计到图表与报告的完整分析项目，综合运用实验 1–12 的全部技能。</p>
+
+        <div class="meta-row">
+          <div>
+            <strong>本课目标</strong>
+            <span>独立完成数据切片、清洗、分组统计、可视化与报告的完整流程</span>
+          </div>
+          <div>
+            <strong>项目阶段</strong>
+            <span>期末综合训练：综合运用实验 1–12 的技能</span>
+          </div>
+          <div>
+            <strong>提交方式</strong>
+            <span>打包提交 <code>学号_python_final.zip</code>，自检脚本全部通过</span>
+          </div>
+        </div>
+
+        <section class="exercise" id="p1">
+          <h2>1. 训练概述</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">使用课程数据 <code>diabetic_data.csv</code>，按学号尾号取个人数据切片，完成一个分析项目并交付。</p>
+          <ul class="tasks">
+            <li><strong>数据</strong>：<code>diabetic_data.csv</code>（101,766 行 × 50 列，字段说明见 <a href="sop00-dataset.html">SOP0：认识课程数据</a>）</li>
+            <li><strong>切片</strong>：<code>patient_nbr % 10 == 你的学号尾号</code>（0–9）</li>
+            <li><strong>产出</strong>：一个可一键运行的 <code>main.py</code> + <code>results/</code> 下的统计表、图表与报告</li>
+            <li><strong>自检</strong>：提交前运行 <code>check_final.py</code>，全部通过后打包</li>
+          </ul>
+          <div class="check-point"><strong>检查点：</strong>能说出自己选题的方向（A 再入院风险初筛 / B 住院时长影响因素 / C 用药结构分析）。</div>
+        </section>
+
+        <section class="exercise" id="p2">
+          <h2>2. 下载材料</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">下载以下材料，放在同一个工作目录：</p>
+          <ul class="tasks">
+            <li>① <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/final_starter.zip">项目启动包 <code>final_starter.zip</code></a>：含 <code>main.py</code> 骨架、<code>check_final.py</code>、报告模板、依赖清单</li>
+            <li>② <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/diabetic_data.csv">课程数据 <code>diabetic_data.csv</code></a>：主数据，放到与 <code>main.py</code> 同一目录</li>
+            <li>③ <a href="https://github.com/shaoxunyuan/PythonCourse/raw/main/data/三国演义.txt">《三国演义》全文 <code>三国演义.txt</code></a>：做挑战 T3 词频统计时下载</li>
+          </ul>
+          <p class="table-caption">解压启动包后的目录结构</p>
+          <pre><code>final_starter/
+├── main.py              # 主程序骨架（在此完成你的实现）
+├── check_final.py       # 自检脚本（保持原样）
+├── report_template.md   # 报告模板（写完后另存为 results/report.md）
+├── requirements.txt     # 依赖清单
+└── README.txt           # 使用说明</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">确认 Python 环境可用，并安装依赖：</p>
+          <pre><code class="language-powershell">python --version
+pip install -r requirements.txt
+python main.py</code></pre>
+          <div class="check-point"><strong>检查点：</strong>运行 <code>python main.py</code> 能看到任务提示文字。</div>
+        </section>
+
+        <section class="exercise" id="p3">
+          <h2>3. 数据切片</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">每位同学使用数据的一个子集：<code>patient_nbr</code> 除以 10 的余数等于你的学号尾号（学号最后一位，0–9）。</p>
+          <pre><code class="language-python">tail = 3                     # 改成你的学号尾号
+mine = [r for r in rows if int(r["patient_nbr"]) % 10 == tail]
+print(len(mine))             # 个人切片包含的住院记录数</code></pre>
+          <div class="book-callout">全班每人拿到不同的切片，统计数字各不相同。随机抽样时固定 <code>SEED = 42</code>，保证两次运行结果完全一致。</div>
+          <div class="check-point"><strong>检查点：</strong>打印出自己切片的记录数（通常在 1 万条上下）。</div>
+        </section>
+
+        <section class="exercise" id="p4">
+          <h2>4. 任务要求</h2>
+
+          <h3 id="p4-1">4.1 必做 T1（40 分）</h3>
+          <ol>
+            <li>读取数据并完成基本体检：行数、列数、字段类型。</li>
+            <li>数据清洗：把 <code>"?"</code> 转为空值；处理关键字段（<code>gender</code>、<code>age</code>、<code>readmitted</code>）缺失的行。</li>
+            <li>用纯 Python 读 CSV，计算任一数值字段（如 <code>time_in_hospital</code>）的均值。</li>
+            <li>按年龄组统计再入院率，导出 <code>results/stats.csv</code>（含样本量列）。</li>
+          </ol>
+
+          <h3 id="p4-2">4.2 进阶 T2（35 分）</h3>
+          <ol>
+            <li>绘制各年龄组再入院率柱状图 <code>results/fig_rate.png</code>：标题、坐标轴标签、单位齐全。</li>
+            <li>绘制住院天数分布图 <code>results/fig_dist.png</code>（直方图或箱线图）。</li>
+            <li>程序函数化：读取、清洗、统计、绘图各自独立成函数；参数集中在文件开头的参数集中区。</li>
+            <li>对文件缺失、字段异常等情况使用 <code>try/except</code> 处理，并自定义至少一个异常类。</li>
+            <li>撰写 <code>results/report.md</code>：运行方式、数据与清洗、主要发现、结论四小节。</li>
+          </ol>
+
+          <h3 id="p4-3">4.3 挑战 T3（15 分）</h3>
+          <ol>
+            <li>NumPy：计算 <code>num_medications</code> 与 <code>time_in_hospital</code> 的相关系数、住院天数的四分位数、标准化前后的均值对比，结果写入报告。</li>
+            <li>jieba：统计《三国演义》指定回目的词频 Top20，导出 <code>results/wordfreq_top20.csv</code>（词、频次两列）。</li>
+            <li>随机抽样：固定 <code>SEED</code> 抽取 500 条样本导出 <code>results/sample_500.csv</code>，连续运行两次结果完全一致。</li>
+          </ol>
+
+          <h3 id="p4-4">4.4 工程规范（10 分）</h3>
+          <ul>
+            <li><code>results/</code> 目录结构清晰，只保留交付文件。</li>
+            <li><code>report.md</code> 开头写清一条命令能跑通的运行方式。</li>
+            <li>运行过程有 <code>print</code> 日志提示当前步骤。</li>
+            <li>统计数字来自程序计算，报告中引用的数字与 <code>stats.csv</code> 一致。</li>
+            <li>代码中路径与参数集中在文件开头，无本机绝对路径。</li>
+          </ul>
+        </section>
+
+        <section class="exercise" id="p5">
+          <h2>5. 交付清单</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">压缩包 <code>学号_python_final.zip</code> 中包含以下文件：</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>文件</th><th>要求</th></tr></thead>
+              <tbody>
+                <tr><td><code>main.py</code></td><td>函数化主程序，一键运行出全部结果（必交）</td></tr>
+                <tr><td><code>check_final.py</code></td><td>自检脚本，保持原样（必交）</td></tr>
+                <tr><td><code>results/stats.csv</code></td><td>分组统计表，含样本量列（必交）</td></tr>
+                <tr><td><code>results/fig_rate.png</code></td><td>再入院率柱状图（必交）</td></tr>
+                <tr><td><code>results/report.md</code></td><td>报告：运行方式 / 数据与清洗 / 主要发现 / 结论（必交）</td></tr>
+                <tr><td><code>results/fig_dist.png</code></td><td>住院天数分布图（完成 T2 后交付）</td></tr>
+                <tr><td><code>results/wordfreq_top20.csv</code></td><td>词频表（完成 T3 后交付）</td></tr>
+                <tr><td><code>results/sample_500.csv</code></td><td>可复现抽样（完成 T3 后交付）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="book-callout">压缩包中只包含上述清单文件；数据文件与文本语料留在本机，报告模板 <code>report_template.md</code> 写完后另存为 <code>results/report.md</code>。</div>
+        </section>
+
+        <section class="exercise" id="p6">
+          <h2>6. 自检与提交</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-light);">在项目目录运行自检脚本：</p>
+          <pre><code class="language-powershell">python check_final.py</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">全部通过时的输出结尾：</p>
+          <pre><code>[PASS] main.py 定义了 9 个函数（函数化要求）
+[PASS] stats.csv 共 10 行数据（至少 3 行）
+[PASS] 统计总量 10176 条（来自个人切片）
+[PASS] fig_rate.png 为有效 PNG 图片
+[PASS] 报告含"主要发现"小节
+==============================================
+通过 12/12
+ALL CHECKS PASSED —— 可以打包提交</code></pre>
+          <p style="margin: 16px 0 10px; color: var(--ink-light);">提交前自查：</p>
+          <ol class="tasks">
+            <li>解压到新目录后，按 <code>report.md</code> 的运行方式一条命令能跑通。</li>
+            <li><code>results/</code> 里的文件都是本次运行生成的。</li>
+            <li>报告里的每个数字都能在 <code>stats.csv</code> 里找到。</li>
+            <li>固定 <code>SEED</code> 连续运行两次，<code>sample_500.csv</code> 完全一致。</li>
+            <li><code>check_final.py</code> 全部通过。</li>
+          </ol>
+          <div class="check-point"><strong>检查点：</strong>按课程要求提交 <code>学号_python_final.zip</code>。</div>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('pre > code').forEach((code) => {
+        const pre = code.parentElement;
+        if (!pre || pre.querySelector('.copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = '复制';
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            btn.textContent = '已复制';
+            setTimeout(() => { btn.textContent = '复制'; }, 1200);
+          } catch (e) {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            btn.textContent = '请 Ctrl+C';
+            setTimeout(() => { btn.textContent = '复制'; }, 1200);
+          }
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+      const idToLink = new Map();
+      links.forEach((a) => {
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        if (id) idToLink.set(id, a);
+      });
+      const headings = Array.from(document.querySelectorAll('h2[id], h3[id], section[id]'))
+        .filter((h) => idToLink.has(h.id));
+      if (headings.length === 0) return;
+      const clear = () => links.forEach((a) => a.classList.remove('is-active'));
+      const setActive = (id) => { clear(); const a = idToLink.get(id); if (a) a.classList.add('is-active'); };
+      const initial = (location.hash && location.hash.slice(1)) || headings[0].id;
+      setActive(decodeURIComponent(initial));
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top));
+        if (visible.length > 0) setActive(visible[0].target.id);
+      }, { rootMargin: '-15% 0px -75% 0px', threshold: [0, 1] });
+      headings.forEach((h) => obs.observe(h));
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="./split.js"></script>
+</body>
+</html>
